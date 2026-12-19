@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối kì I — Địa lí 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --background:#faf9f5;--surface-container-low:#fff;--surface-container:#f1efe8;--surface-container-high:#e6e2d6;
+  --on-surface:#17181a;--on-surface-variant:#56585c;--outline:#17181a;--outline-variant:#dedad0;
+  --primary:#17181a;--on-primary:#faf9f5;--primary-container:#f2b705;--on-primary-container:#17181a;
+  --secondary:#1f4e5f;--tertiary:#785008;--error:#b42318;--on-error:#fff;
+  --font-headline:'Source Serif 4',Georgia,serif;--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;
+  --rounded:.25rem;--rounded-lg:.375rem;
+  --section-rule:1.5px solid var(--outline);--card-border:1px solid var(--outline-variant);
+  --badge-radius:2px;--heading-tracking:-.02em;--label-tracking:.06em;
+  --positive:#2b6e52;--positive-surface:#e9f3ee;--highlight-bg:#fce9a8;--highlight-border:#f2b705;
+  --tag-bg:#f5e6c4;--secondary-surface:#eaf1f3;--btn-secondary-border:#c8c4b8;--focus:#1f4e5f;
+  --display-size:clamp(1.75rem,1.4rem + 1.2vw,2.25rem);--headline-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);
+  --subhead-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);--body-size:clamp(.9375rem,.9rem + .15vw,1rem);--label-size:.75rem;
+  --space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;
+  --ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;--dur-short:220ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0;padding:0;background:var(--background);color:var(--on-surface);font-family:var(--font-body);font-size:var(--body-size);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+[hidden]{display:none!important}
+.page-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-lg);padding:var(--space-lg);max-width:1160px;margin:0 auto}
+.page-grid *{min-width:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dossier-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);border-bottom:var(--section-rule);padding-bottom:var(--space-sm);margin-bottom:var(--space-md)}
+.dossier-left{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm)}
+.dossier-pill{background:var(--primary-container);color:var(--on-primary-container);font-weight:700;font-size:var(--label-size);letter-spacing:var(--label-tracking);text-transform:uppercase;padding:var(--space-xs) var(--space-sm);border-radius:var(--badge-radius)}
+.dossier-meta{font-family:var(--font-label);font-weight:500;font-size:var(--label-size);color:var(--on-surface-variant);letter-spacing:.03em}
+.title{font-family:var(--font-headline);font-size:var(--display-size);font-weight:600;letter-spacing:var(--heading-tracking);line-height:1.12;margin:0}
+.standfirst{font-size:var(--subhead-size);font-weight:600;color:var(--secondary);margin:var(--space-xs) 0 0;max-width:72ch}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md)}
+.figure-card{background:var(--surface-container-low);border:var(--card-border);border-radius:var(--rounded-lg);padding:var(--space-md) var(--space-lg)}
+.kpi-label{font-family:var(--font-label);font-size:var(--label-size);font-weight:600;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.04em;margin:0 0 var(--space-xs)}
+.kpi-value{font-family:var(--font-headline);font-size:var(--headline-size);font-weight:600;font-variant-numeric:lining-nums tabular-nums;line-height:1.15;margin:0}
+.kpi-sub{font-size:.8125rem;color:var(--on-surface-variant);margin:var(--space-xs) 0 0}
+.progress-track{margin-top:var(--space-sm);height:6px;background:var(--surface-container);border-radius:var(--rounded);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--positive);transition:width var(--dur-short) var(--ease-out)}
+.controls-panel{background:var(--surface-container);border:var(--card-border);border-top:var(--section-rule);border-radius:var(--rounded-lg);padding:var(--space-md) var(--space-lg);display:grid;gap:var(--space-md)}
+.controls-top-row{display:grid;grid-template-columns:minmax(220px,1.2fr) auto;gap:var(--space-md);align-items:end}
+.field-group{display:flex;flex-direction:column;gap:var(--space-xs)}
+.field-label{font-family:var(--font-label);font-size:var(--label-size);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;left:var(--space-md);width:18px;height:18px;color:var(--on-surface-variant);pointer-events:none}
+.search-input{width:100%;min-height:44px;padding:var(--space-sm) var(--space-xl) var(--space-sm) 2.5rem;background:var(--surface-container-low);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);transition:border-color var(--dur-micro) var(--ease-out)}
+.search-input:hover{border-color:var(--on-surface)}
+.clear-search-btn{position:absolute;right:var(--space-xs);min-width:36px;min-height:36px;border:none;background:transparent;color:var(--on-surface-variant);border-radius:var(--rounded);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.clear-search-btn:hover{background:var(--surface-container);color:var(--on-surface)}
+.action-row{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);min-height:44px;padding:var(--space-sm) var(--space-md);border-radius:var(--rounded);font-weight:600;font-size:.875rem;line-height:1.25;cursor:pointer;border:1px solid transparent;transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.btn-primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn-primary:hover{background:var(--secondary);border-color:var(--secondary)}
+.btn-secondary{background:var(--surface-container-low);color:var(--on-surface);border-color:var(--btn-secondary-border)}
+.btn-secondary:hover{background:var(--surface-container-high);border-color:var(--on-surface)}
+.btn-secondary[aria-pressed="true"]{background:var(--primary-container);color:var(--on-primary-container);border-color:var(--outline)}
+.btn-danger-armed,.btn-danger-armed:hover{background:var(--error);color:var(--on-error);border-color:var(--error)}
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);padding-top:var(--space-sm);border-top:1px solid var(--outline-variant)}
+.filter-group{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
+.filter-chip{min-height:44px;padding:var(--space-xs) var(--space-md);background:var(--surface-container-low);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);font-size:.8125rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-xs);transition:background-color var(--dur-micro) var(--ease-out)}
+.filter-chip:hover{background:var(--surface-container-high)}
+.filter-chip[aria-pressed="true"]{background:var(--secondary);color:var(--on-primary);border-color:var(--secondary)}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-sm);border-bottom:var(--section-rule);padding-bottom:var(--space-xs)}
+.section-title{font-family:var(--font-headline);font-size:var(--headline-size);font-weight:600;letter-spacing:var(--heading-tracking);margin:0}
+.section-count{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant)}
+.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg);align-items:start}
+.q-card-wrap{container-type:inline-size}
+.q-card-wrap.is-wide{grid-column:1/-1}
+.q-card-wrap.is-hidden{display:none}
+.q-card{background:var(--surface-container-low);border:var(--card-border);border-radius:var(--rounded-lg);padding:var(--space-lg);display:flex;flex-direction:column;gap:var(--space-md);transition:box-shadow var(--dur-short) var(--ease-out)}
+.q-card.is-mastered{box-shadow:inset 4px 0 0 var(--positive)}
+.q-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm)}
+.q-meta-left{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm)}
+.index-num{font-family:var(--font-label);font-weight:600;font-size:var(--label-size);color:var(--secondary);background:var(--secondary-surface);padding:var(--space-xs) var(--space-sm);border-radius:var(--badge-radius)}
+.topic-tag{font-weight:600;font-size:var(--label-size);color:var(--tertiary);background:var(--tag-bg);padding:var(--space-xs) var(--space-sm);border-radius:var(--rounded)}
+.q-hint-tag{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant)}
+.mastery-btn{min-height:44px;padding:var(--space-xs) var(--space-md);border-radius:var(--rounded);border:1px solid var(--btn-secondary-border);background:var(--surface-container-low);color:var(--on-surface-variant);font-size:.8125rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-xs);transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
+.mastery-btn:hover{border-color:var(--on-surface);color:var(--on-surface)}
+.mastery-btn[aria-pressed="true"]{background:var(--positive-surface);color:var(--positive);border-color:var(--positive)}
+.mastery-btn svg{width:16px;height:16px}
+.q-prompt{font-family:var(--font-headline);font-size:var(--subhead-size);font-weight:600;line-height:1.38;margin:0}
+.q-controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm)}
+.toggle-answer-btn{min-height:44px;padding:var(--space-xs) var(--space-md);border-radius:var(--rounded);border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font-size:.875rem;font-weight:600;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}
+.toggle-answer-btn:hover{background:var(--secondary);border-color:var(--secondary)}
+.toggle-answer-btn[aria-expanded="true"]{background:var(--surface-container);color:var(--on-surface);border-color:var(--btn-secondary-border)}
+.toggle-answer-btn[aria-expanded="true"]:hover{background:var(--surface-container-high);border-color:var(--on-surface)}
+.answer-panel{border-top:1px solid var(--outline-variant);padding-top:var(--space-md);animation:fadeSlide var(--dur-short) var(--ease-out)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+mark.kw{background:var(--highlight-bg);color:var(--on-surface);font-weight:700;padding:.06em .28em;border-radius:var(--badge-radius);box-shadow:inset 0 -2px 0 var(--highlight-border)}
+.hide-highlights mark.kw{background:transparent;box-shadow:none;padding:0;font-weight:400}
+.ans-list{margin:0;padding-left:1.25rem;display:grid;gap:var(--space-sm)}
+.ans-list li{padding-left:var(--space-xs)}
+.ans-sublist{margin:var(--space-xs) 0 0;padding-left:1.25rem;display:grid;gap:var(--space-xs)}
+.coord-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}
+.coord-item{background:var(--background);border:var(--card-border);border-radius:var(--rounded);padding:var(--space-sm) var(--space-md);display:flex;flex-direction:column;gap:var(--space-xs)}
+.coord-dir{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant);text-transform:uppercase}
+.city-groups{display:grid;gap:var(--space-sm)}
+.city-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-md);background:var(--background);border:var(--card-border);border-radius:var(--rounded)}
+.city-region{font-family:var(--font-label);font-size:var(--label-size);color:var(--secondary);font-weight:600;min-width:96px}
+.q3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}
+.q3-subcard{background:var(--background);border:var(--card-border);border-top:3px solid var(--secondary);border-radius:var(--rounded);padding:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm)}
+.q3-subhead{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm)}
+.q3-num{font-family:var(--font-label);font-weight:600;font-size:var(--label-size);background:var(--primary-container);color:var(--on-primary-container);padding:.125rem .45rem;border-radius:var(--badge-radius)}
+.q3-title{font-weight:700;font-size:.9375rem;color:var(--secondary);margin:0}
+.q3-text{margin:0;line-height:1.65}
+.step-flow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm)}
+.step-node{background:var(--background);border:var(--card-border);border-radius:var(--rounded);padding:var(--space-sm) var(--space-md);display:inline-flex;align-items:center;gap:var(--space-sm)}
+.step-order{font-family:var(--font-label);font-size:var(--label-size);font-weight:600;color:var(--secondary)}
+.step-arrow{font-family:var(--font-label);color:var(--on-surface-variant);font-weight:600}
+.table-scroll{overflow-x:auto;border:var(--card-border);border-radius:var(--rounded);background:var(--surface-container-low)}
+.briefing-table{width:100%;border-collapse:collapse;text-align:left;font-size:.9375rem}
+.briefing-table thead th{font-family:var(--font-label);font-size:var(--label-size);font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--surface-container);border-bottom:var(--section-rule);padding:var(--space-sm) var(--space-md);white-space:nowrap}
+.briefing-table tbody td{padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--outline-variant);vertical-align:top}
+.briefing-table tbody tr:last-child td{border-bottom:none}
+.briefing-table tbody td:first-child{font-weight:700;color:var(--secondary);white-space:nowrap}
+.num-cell{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.empty-cell{color:var(--on-surface-variant);font-style:italic}
+.empty-state{grid-column:1/-1;background:var(--surface-container-low);border:var(--card-border);border-radius:var(--rounded-lg);padding:var(--space-xl);text-align:center;display:none;flex-direction:column;align-items:center;gap:var(--space-sm)}
+.empty-state.is-visible{display:flex}
+.empty-state h3{font-family:var(--font-headline);margin:0}
+.empty-state p{color:var(--on-surface-variant);margin:0;max-width:48ch}
+.aside-box{background:var(--surface-container);border-top:var(--section-rule);border-radius:var(--rounded);padding:var(--space-md) var(--space-lg);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm);font-size:.875rem;color:var(--on-surface-variant)}
+.aside-box strong{color:var(--on-surface)}
+@container (max-width:440px){.coord-grid{grid-template-columns:minmax(0,1fr)}.q-card{padding:var(--space-md)}}
+@media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-grid,.q3-grid,.controls-top-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.page-grid{padding:var(--space-md);gap:var(--space-md)}.kpi-grid{grid-template-columns:minmax(0,1fr)}.controls-panel{padding:var(--space-md)}.action-row .btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== Tabs & chế độ học mới ===== */
+.tabbar{position:sticky;top:0;z-index:20;background:var(--background);border-bottom:var(--section-rule);display:flex;gap:var(--space-sm);align-items:center;justify-content:space-between;padding:var(--space-sm) 0}
+.tablist{display:flex;gap:var(--space-xs);overflow-x:auto;scrollbar-width:none;flex:1}
+.tablist::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;min-height:44px;padding:var(--space-xs) var(--space-md);background:var(--surface-container-low);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);font-weight:600;font-size:.875rem;cursor:pointer;white-space:nowrap;transition:background-color var(--dur-micro) var(--ease-out)}
+.tab-btn:hover{background:var(--surface-container-high)}
+.tab-btn[aria-selected="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.tab-panel{display:grid;gap:var(--space-lg)}
+.panel-bar{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;justify-content:space-between;background:var(--surface-container);border:var(--card-border);border-top:var(--section-rule);border-radius:var(--rounded-lg);padding:var(--space-md)}
+.panel-bar .group{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
+.stat{font-family:var(--font-label);font-size:.8125rem;font-weight:600}
+.stat.good{color:var(--positive)}.stat.badc{color:var(--error)}
+select.sel{min-height:44px;padding:var(--space-xs) var(--space-sm);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);background:var(--surface-container-low)}
+.chk{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:44px;font-weight:600;font-size:.875rem;cursor:pointer}
+.chk input{width:18px;height:18px}
+.btn-green{background:var(--positive);border-color:var(--positive);color:#fff}.btn-green:hover{background:#1f5640;border-color:#1f5640}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Trắc nghiệm */
+.qz-list{display:grid;gap:var(--space-md)}
+.qz-card{background:var(--surface-container-low);border:var(--card-border);border-radius:var(--rounded-lg);padding:var(--space-lg);display:grid;gap:var(--space-md)}
+.qz-card.is-right{box-shadow:inset 4px 0 0 var(--positive)}.qz-card.is-wrong{box-shadow:inset 4px 0 0 var(--error)}
+.qz-opts{display:grid;gap:var(--space-sm)}
+.opt{display:flex;gap:var(--space-sm);align-items:flex-start;text-align:left;width:100%;min-height:44px;padding:var(--space-sm) var(--space-md);background:var(--background);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);cursor:pointer;line-height:1.45;transition:background-color var(--dur-micro) var(--ease-out)}
+.opt:hover:not([disabled]){background:var(--surface-container-high);border-color:var(--on-surface)}
+.opt b{font-family:var(--font-label);color:var(--secondary);flex:0 0 1.2rem}
+.opt[disabled]{cursor:default}
+.opt.correct{background:var(--positive-surface);border-color:var(--positive);color:#14452f;font-weight:600}
+.opt.wrong{background:#fdeceb;border-color:var(--error);color:#7a1810}
+.qz-expl{border-top:1px solid var(--outline-variant);padding-top:var(--space-sm);font-size:.9375rem;animation:fadeSlide var(--dur-short) var(--ease-out)}
+.qz-expl .verdict{font-weight:700}.is-right .verdict{color:var(--positive)}.is-wrong .verdict{color:var(--error)}
+.result-box{background:var(--surface-container-low);border:var(--card-border);border-top:3px solid var(--secondary);border-radius:var(--rounded-lg);padding:var(--space-lg);display:grid;gap:var(--space-sm)}
+.result-big{font-family:var(--font-headline);font-size:var(--display-size);font-weight:600;margin:0}
+/* Điền khuyết */
+.fill-card .answer-panel{border-top:1px solid var(--outline-variant)}
+.fill-grid{display:grid;gap:var(--space-lg)}
+.blank{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.25rem;vertical-align:middle;margin:.1rem 0}
+.blank-in{min-height:34px;max-width:100%;padding:.1rem .5rem;font-weight:600;background:var(--highlight-bg);border:1px solid var(--highlight-border);border-bottom-width:2px;border-radius:var(--rounded)}
+.blank-in:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.blank-in.ok{background:var(--positive-surface);border-color:var(--positive);color:#14452f}
+.blank-in.bad{background:#fdeceb;border-color:var(--error);color:#7a1810}
+.blank-ans{color:var(--positive);font-weight:700;font-size:.875em}
+.blank-ans::before{content:"→ "}
+.fill-card.is-hidden{display:none}
+/* Câu 12–15: hiện từng ý */
+.step-controls{display:grid!important;gap:var(--space-sm);width:100%}
+.step-prog{display:grid;gap:var(--space-xs)}
+.step-lab{font-family:var(--font-label);font-size:.8125rem;font-weight:600}
+.step-btns{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+.step-btns .btn{min-height:44px}
+.step-item{border-left:3px solid var(--highlight-border);padding:var(--space-xs) var(--space-md);margin-top:var(--space-sm);background:var(--background);border-radius:0 var(--rounded) var(--rounded) 0;animation:fadeSlide var(--dur-short) var(--ease-out)}
+.step-group{font-family:var(--font-label);font-size:var(--label-size);font-weight:700;color:var(--secondary);margin-bottom:var(--space-xs)}
+.step-ph{display:block;width:100%;margin-top:var(--space-sm);min-height:44px;padding:var(--space-sm) var(--space-md);border:1.5px dashed var(--btn-secondary-border);border-radius:var(--rounded);background:transparent;color:var(--on-surface-variant);cursor:pointer;text-align:left}
+.step-ph:hover{background:var(--surface-container)}
+/* Flashcard */
+.fc-wrap{display:grid;gap:var(--space-md);max-width:680px;width:100%;margin:0 auto}
+.fc-stats{display:grid;gap:var(--space-xs)}
+.fc-bar{display:flex;height:10px;border-radius:var(--rounded);overflow:hidden;background:var(--surface-container)}
+.fc-bar i{display:block;height:100%;transition:width var(--dur-short) var(--ease-out)}
+.fc-scene{perspective:1400px;height:clamp(280px,46vh,380px)}
+.fc-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s var(--ease-out);cursor:pointer}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface-container-low);border:var(--card-border);border-top:3px solid var(--secondary);border-radius:var(--rounded-lg);padding:var(--space-lg);display:flex;flex-direction:column;justify-content:center;gap:var(--space-sm);overflow:auto}
+.fc-back{transform:rotateY(180deg);border-top-color:var(--primary-container);line-height:1.8}
+.fc-front .fc-q{font-family:var(--font-headline);font-size:var(--headline-size);font-weight:600;line-height:1.35;margin:0}
+.fc-tip{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant)}
+.fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+.btn-red{background:var(--error);border-color:var(--error);color:#fff}.btn-red:hover{background:#8f1a10;border-color:#8f1a10}
+.fc-done{text-align:center;padding:var(--space-xl);display:grid;gap:var(--space-sm);justify-items:center}
+@media (max-width:640px){.fc-face{padding:var(--space-md)}.tabbar{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
+/* ===== Chuyển phân môn Sử / Địa ===== */
+:root{--sw-h:64px}
+.subject-switch{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);padding:8px 0;background:var(--background);border-bottom:var(--section-rule)}
+.subj-btn{min-height:48px;padding:0 var(--space-md);border:2px solid var(--c);border-radius:var(--rounded);background:var(--background);color:var(--c);font-weight:700;font-size:.9375rem;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}
+.subj-btn small{font-weight:500;opacity:.85}
+.subj-btn:hover{background:var(--surface-container)}
+.subj-btn[aria-selected="true"]{background:var(--c);color:#fff}
+.subj-his{--c:#8c2f39}.subj-geo{--c:#1f6b73}
+.subject-space{display:grid;gap:var(--space-lg);grid-template-columns:minmax(0,1fr)}
+.subject-space *{min-width:0}
+#subject-his{--secondary:#8c2f39}
+.tabbar{top:var(--sw-h)!important}
+.h-status{min-height:44px}
+.h-status[data-st="1"]{border-color:var(--error);color:#7a1810;background:#fdeceb}
+.h-status[data-st="2"]{border-color:var(--positive);color:#14452f;background:var(--positive-surface)}
+.h-input{min-height:44px;flex:1 1 240px;padding:var(--space-xs) var(--space-md);border:1px solid var(--btn-secondary-border);border-radius:var(--rounded);background:var(--background)}
+.src-flag{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant)}
+@media (max-width:640px){.subj-btn small{display:none}}
+</style>
+</head>
+<body>
+<div class="page-grid" id="app-root">
+<div class="subject-switch" id="subject-switch" role="tablist" aria-label="Chọn phân môn"><button type="button" class="subj-btn subj-his" id="subjbtn-his" role="tab" aria-selected="false">Phân môn Lịch sử <small>(30 câu)</small></button><button type="button" class="subj-btn subj-geo" id="subjbtn-geo" role="tab" aria-selected="true">Phân môn Địa lí <small>(15 câu)</small></button></div>
+<div id="subject-geo" class="subject-space">
+<header>
+  <div class="dossier-bar">
+    <div class="dossier-left"><span class="dossier-pill">Địa lí 8 · Cuối kì I</span> <span class="dossier-meta">Trường THCS Từ Liêm 1 · Năm học 2026–2027</span></div>
+    <span class="dossier-meta">Phần I: Câu 1 – 11 · Phần II: Tự luận Câu 12 – 15</span>
+  </div>
+  <h1 class="title">Đáp án Đề cương Ôn tập Cuối kì I — Địa lí 8</h1>
+  <p class="standfirst">Bộ 15 câu hỏi trọng tâm từ Bài 1 đến Bài 3 (Kết nối tri thức) với 4 chế độ học: tra cứu đề cương, trắc nghiệm, điền khuyết từ khóa và flashcard lặp lại ngắt quãng.</p>
+</header>
+
+<section class="kpi-grid" aria-label="Tổng quan đề cương và tiến độ">
+  <div class="figure-card"><p class="kpi-label">Phạm vi kiến thức</p><p class="kpi-value">Bài 1 – 3</p><p class="kpi-sub">Vị trí địa lí · Địa hình · Khoáng sản</p></div>
+  <div class="figure-card"><p class="kpi-label">Số câu trọng tâm</p><p class="kpi-value">15 câu</p><p class="kpi-sub">2 bảng so sánh (Câu 9, 10) · 4 câu tự luận mở từng ý (Câu 12–15)</p></div>
+  <div class="figure-card"><p class="kpi-label">Cấu trúc kiểm tra</p><p class="kpi-value">3,5đ / 5đ</p><p class="kpi-sub">Trắc nghiệm 3,5đ · Tự luận 1,5đ</p></div>
+  <div class="figure-card"><p class="kpi-label">Tiến độ ghi nhớ</p><p class="kpi-value" id="mastered-kpi">0 / 15</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="mastered-bar"></div></div><p class="kpi-sub" id="mastered-sub">Đánh dấu từng câu khi đã thuộc</p></div>
+</section>
+
+<nav class="tabbar" aria-label="Chế độ học">
+  <div class="tablist" role="tablist">
+    <button class="tab-btn" role="tab" id="tabbtn-outline" aria-selected="true">1. Đề cương &amp; Từ khóa</button>
+    <button class="tab-btn" role="tab" id="tabbtn-quiz" aria-selected="false">2. Trắc nghiệm (<span id="n-quiz">22</span> câu)</button>
+    <button class="tab-btn" role="tab" id="tabbtn-fill" aria-selected="false">3. Điền khuyết từ khóa (<span id="n-fill">0</span> ô)</button>
+    <button class="tab-btn" role="tab" id="tabbtn-flash" aria-selected="false">4. Flashcard (<span id="n-fc">20</span> thẻ)</button>
+  </div>
+  <button type="button" class="btn btn-secondary" id="reset-all-btn"><span id="reset-all-label">Đặt lại tiến độ</span></button>
+</nav>
+<div class="tab-panel" id="tab-outline" role="tabpanel" aria-labelledby="tabbtn-outline">
+<section class="controls-panel" aria-label="Công cụ lọc và tự kiểm tra">
+  <div class="controls-top-row">
+    <div class="field-group">
+      <label class="field-label" for="search-input">Tìm kiếm câu hỏi hoặc từ khóa</label>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Ví dụ: 1000m, km2, gió mùa, đồng bằng..." autocomplete="off">
+        <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Xóa từ khóa tìm kiếm" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="action-row">
+      <button type="button" class="btn btn-primary" id="toggle-all-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="toggle-all-label">Ẩn tất cả đáp án</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="highlight-btn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span id="highlight-label">Từ khóa nổi bật: Bật</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="reset-btn" data-armed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span id="reset-label">Đặt lại Đề cương</span>
+      </button>
+    </div>
+  </div>
+  <div class="filter-row">
+    <div class="filter-group" role="group" aria-label="Lọc theo bài học">
+      <button type="button" class="filter-chip" data-topic="all" aria-pressed="true">Tất cả (15)</button>
+      <button type="button" class="filter-chip" data-topic="bai1" aria-pressed="false">Bài 1: Vị trí &amp; Tự nhiên (1–3)</button>
+      <button type="button" class="filter-chip" data-topic="bai2" aria-pressed="false">Bài 2: Địa hình (4–10, 15)</button>
+      <button type="button" class="filter-chip" data-topic="bai3" aria-pressed="false">Bài 3: Khoáng sản (11–14)</button>
+    </div>
+    <div class="filter-group" role="group" aria-label="Lọc theo trạng thái thuộc bài">
+      <button type="button" class="filter-chip" data-status="all" aria-pressed="true">Mọi trạng thái</button>
+      <button type="button" class="filter-chip" data-status="todo" aria-pressed="false">Chưa thuộc</button>
+      <button type="button" class="filter-chip" data-status="done" aria-pressed="false">Đã thuộc</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-head">
+  <h2 class="section-title">Danh sách 15 câu hỏi ôn tập</h2>
+  <span class="section-count" id="visible-count">Đang hiển thị 15 / 15 câu</span>
+</div>
+
+<main class="deck-grid" id="deck-grid">
+
+<!-- Câu 1 -->
+<div class="q-card-wrap" data-id="1" data-topic="bai1"><article class="q-card" id="card-1">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">01</span> <span class="topic-tag">Bài 1 · Vị trí địa lí</span> <span class="q-hint-tag">4 điểm cực</span></div></div>
+  <h3 class="q-prompt">Câu 1. Trình bày về toạ độ địa lí trên đất liền của nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-1"><div class="coord-grid">
+    <div class="coord-item"><span class="coord-dir">Cực Bắc</span><span><mark class="kw">23°23′B</mark> — <mark class="kw">Hà Giang (Tuyên Quang)</mark></span></div>
+    <div class="coord-item"><span class="coord-dir">Cực Nam</span><span><mark class="kw">8°34′B</mark> — <mark class="kw">Cà Mau</mark></span></div>
+    <div class="coord-item"><span class="coord-dir">Cực Tây</span><span><mark class="kw">102°9′Đ</mark> — <mark class="kw">Điện Biên</mark></span></div>
+    <div class="coord-item"><span class="coord-dir">Cực Đông</span><span><mark class="kw">109°24′Đ</mark> — <mark class="kw">Khánh Hoà</mark></span></div>
+  </div></div>
+</article></div>
+
+<!-- Câu 2 -->
+<div class="q-card-wrap" data-id="2" data-topic="bai1"><article class="q-card" id="card-2">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">02</span> <span class="topic-tag">Bài 1 · Phạm vi hành chính</span> <span class="q-hint-tag">6 thành phố</span></div></div>
+  <h3 class="q-prompt">Câu 2. Kể tên các thành phố trực thuộc Trung Ương tính đến hết năm 2025.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-2"><div class="city-groups">
+    <div class="city-row"><span class="city-region">Nhóm 1</span><span><mark class="kw">Hải Phòng</mark>, <mark class="kw">Hà Nội</mark></span></div>
+    <div class="city-row"><span class="city-region">Nhóm 2</span><span><mark class="kw">Đà Nẵng</mark>, <mark class="kw">Huế</mark></span></div>
+    <div class="city-row"><span class="city-region">Nhóm 3</span><span><mark class="kw">TP HCM</mark>, <mark class="kw">Cần Thơ</mark></span></div>
+  </div></div>
+</article></div>
+
+<!-- Câu 3 -->
+<div class="q-card-wrap is-wide" data-id="3" data-topic="bai1"><article class="q-card" id="card-3">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">03</span> <span class="topic-tag">Bài 1 · Ảnh hưởng vị trí địa lí</span> <span class="q-hint-tag">3 nội dung: 3.1 – 3.3</span></div></div>
+  <h3 class="q-prompt">Câu 3. Trình bày ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến sự hình thành đặc điểm địa lí tự nhiên Việt Nam qua biểu hiện thiên nhiên nhiệt đới ẩm gió mùa.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-3"><div class="q3-grid">
+    <div class="q3-subcard"><div class="q3-subhead"><span class="q3-num">3.1</span><h4 class="q3-title">Khí hậu ("Thiên nhiên nhiệt đới ẩm gió mùa")</h4></div>
+      <p class="q3-text">Nước ta nằm hoàn toàn trong <mark class="kw">đới nóng</mark> của <mark class="kw">bán cầu Bắc</mark>, trong <mark class="kw">vùng gió mùa châu Á</mark>, một năm có <mark class="kw">hai mùa rõ rệt</mark>.</p></div>
+    <div class="q3-subcard"><div class="q3-subhead"><span class="q3-num">3.2</span><h4 class="q3-title">Biển</h4></div>
+      <p class="q3-text">Biển nước ta nằm trong <mark class="kw">vùng nhiệt đới</mark>, có <mark class="kw">nhiệt độ nước biển ở tầng mặt cao</mark>, các <mark class="kw">dòng biển di chuyển theo mùa</mark> nên <mark class="kw">sinh vật biển phong phú, đa dạng</mark>.</p></div>
+    <div class="q3-subcard"><div class="q3-subhead"><span class="q3-num">3.3</span><h4 class="q3-title">Sinh vật</h4></div>
+      <p class="q3-text">Nước ta là nơi <mark class="kw">hội tụ của nhiều luồng động, thực vật</mark> có nguồn gốc từ <mark class="kw">Hoa Nam (Trung Quốc)</mark> xuống, từ <mark class="kw">Hi-ma-lay-a</mark> tới, từ <mark class="kw">Ấn Độ – Mi-an-ma</mark> sang và từ <mark class="kw">Ma-lai-xi-a, In-đô-nê-xi-a</mark> lên nên <mark class="kw">thành phần loài sinh vật</mark> của nước ta <mark class="kw">rất phong phú</mark>.</p></div>
+  </div></div>
+</article></div>
+
+<!-- Câu 4 -->
+<div class="q-card-wrap" data-id="4" data-topic="bai2"><article class="q-card" id="card-4">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">04</span> <span class="topic-tag">Bài 2 · Địa hình</span> <span class="q-hint-tag">4 đặc điểm chính</span></div></div>
+  <h3 class="q-prompt">Câu 4. Nêu các đặc điểm chính của địa hình nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-4"><ul class="ans-list">
+    <li><mark class="kw">Đồi núi ưu thế</mark></li>
+    <li><mark class="kw">2 hướng</mark>: <mark class="kw">Tây Bắc – Đông Nam (TB – ĐN)</mark>, <mark class="kw">Vòng cung</mark></li>
+    <li><mark class="kw">Tính chất (T/c) phân bậc rõ rệt</mark></li>
+    <li>Chịu <mark class="kw">tác động (tđ) của khí hậu và con người</mark></li>
+  </ul></div>
+</article></div>
+
+<!-- Câu 5 -->
+<div class="q-card-wrap" data-id="5" data-topic="bai2"><article class="q-card" id="card-5">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">05</span> <span class="topic-tag">Bài 2 · Địa hình</span> <span class="q-hint-tag">Tỉ lệ 3/4 &amp; 1/4</span></div></div>
+  <h3 class="q-prompt">Câu 5. Trình bày về đặc điểm địa hình đồi núi chiếm ưu thế.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-5"><ul class="ans-list">
+    <li>Chiếm <mark class="kw">3/4</mark> diện tích, chủ yếu <mark class="kw">đồi núi thấp</mark>, <mark class="kw">1%</mark> núi cao</li>
+    <li>Chạy dài từ <mark class="kw">Tây Bắc → Nam Bộ</mark></li>
+    <li><mark class="kw">Đồng bằng (ĐB)</mark> chiếm <mark class="kw">1/4</mark> diện tích, <mark class="kw">bị chia cắt</mark></li>
+  </ul></div>
+</article></div>
+
+<!-- Câu 6 -->
+<div class="q-card-wrap" data-id="6" data-topic="bai2"><article class="q-card" id="card-6">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">06</span> <span class="topic-tag">Bài 2 · Địa hình</span> <span class="q-hint-tag">2 hướng chính</span></div></div>
+  <h3 class="q-prompt">Câu 6. Trình bày về đặc điểm địa hình có hai hướng chính là hướng tây bắc – đông nam và hướng vòng cung.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-6"><ul class="ans-list">
+    <li>Hướng <mark class="kw">Tây Bắc – Đông Nam (TB – ĐN)</mark>: <mark class="kw">Hoàng Liên Sơn (HLS)</mark>, <mark class="kw">Trường Sơn Bắc</mark>,…</li>
+    <li>Hướng <mark class="kw">Vòng cung</mark>: <mark class="kw">Trường Sơn Nam</mark>, <mark class="kw">Đông Bắc</mark></li>
+  </ul></div>
+</article></div>
+
+<!-- Câu 7 -->
+<div class="q-card-wrap" data-id="7" data-topic="bai2"><article class="q-card" id="card-7">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">07</span> <span class="topic-tag">Bài 2 · Địa hình</span> <span class="q-hint-tag">4 bậc địa hình</span></div></div>
+  <h3 class="q-prompt">Câu 7. Địa hình nước ta đang được nâng cao và phân thành nhiều bậc địa hình kế tiếp nhau lần lượt là:</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-7"><div class="step-flow">
+    <div class="step-node"><span class="step-order">1.</span> <mark class="kw">Núi đồi</mark></div><span class="step-arrow" aria-hidden="true">→</span>
+    <div class="step-node"><span class="step-order">2.</span> <mark class="kw">Đồng bằng (ĐB)</mark></div><span class="step-arrow" aria-hidden="true">→</span>
+    <div class="step-node"><span class="step-order">3.</span> <mark class="kw">Bờ biển</mark></div><span class="step-arrow" aria-hidden="true">→</span>
+    <div class="step-node"><span class="step-order">4.</span> <mark class="kw">Thềm lục địa (thềm lđ)</mark></div>
+  </div></div>
+</article></div>
+
+<!-- Câu 8 -->
+<div class="q-card-wrap" data-id="8" data-topic="bai2"><article class="q-card" id="card-8">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">08</span> <span class="topic-tag">Bài 2 · Địa hình biển đảo</span> <span class="q-hint-tag">3260 km</span></div></div>
+  <h3 class="q-prompt">Câu 8. Trình bày đặc điểm bờ biển và thềm lục địa nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-8"><ul class="ans-list">
+    <li><strong>Bờ biển:</strong> dài <mark class="kw">3260 km</mark>, gồm 2 loại bờ biển: <mark class="kw">bồi tụ</mark>, <mark class="kw">mài mòn</mark></li>
+    <li><strong>Thềm lục địa:</strong>
+      <ul class="ans-sublist">
+        <li><mark class="kw">Nông và mở rộng</mark> ở <mark class="kw">Bắc Bộ, Nam Bộ</mark></li>
+        <li><mark class="kw">Hẹp, sâu</mark> ở <mark class="kw">Trung Bộ</mark></li>
+      </ul></li>
+  </ul></div>
+</article></div>
+
+<!-- Câu 9 -->
+<div class="q-card-wrap is-wide" data-id="9" data-topic="bai2"><article class="q-card" id="card-9">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">09</span> <span class="topic-tag">Bài 2 · Bảng so sánh</span> <span class="q-hint-tag">4 vùng đồi núi</span></div></div>
+  <h3 class="q-prompt">Câu 9. Trình bày về hướng, độ cao và đặc điểm của 4 vùng đồi núi nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-9"><div class="table-scroll"><table class="briefing-table">
+    <thead><tr><th scope="col">Vùng núi</th><th scope="col">Hướng núi</th><th scope="col">Độ cao</th><th scope="col">Đặc điểm chính</th></tr></thead>
+    <tbody>
+      <tr><td>Đông Bắc</td><td><mark class="kw">Vòng cung</mark></td><td class="num-cell"><mark class="kw">Trung bình dưới 1000m</mark></td><td><mark class="kw">Địa hình thấp nhất nước ta</mark></td></tr>
+      <tr><td>Tây Bắc</td><td><mark class="kw">Tây Bắc - Đông Nam</mark></td><td class="num-cell"><mark class="kw">Trung bình 1000m</mark></td><td><mark class="kw">Địa hình cao nhất nước ta</mark></td></tr>
+      <tr><td>Trường Sơn Bắc</td><td><mark class="kw">Tây Bắc - Đông Nam</mark></td><td class="num-cell"><mark class="kw">Trung bình 1000m</mark></td><td class="empty-cell">—</td></tr>
+      <tr><td>Trường Sơn Nam</td><td><mark class="kw">Vòng cung</mark></td><td class="num-cell"><mark class="kw">Trung bình 1000m</mark></td><td class="empty-cell">—</td></tr>
+    </tbody></table></div></div>
+</article></div>
+
+<!-- Câu 10 -->
+<div class="q-card-wrap is-wide" data-id="10" data-topic="bai2"><article class="q-card" id="card-10">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">10</span> <span class="topic-tag">Bài 2 · Bảng so sánh</span> <span class="q-hint-tag">3 đồng bằng · đơn vị km2</span></div></div>
+  <h3 class="q-prompt">Câu 10. Trình bày về diện tích và đặc điểm của 3 đồng bằng ở nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-10"><div class="table-scroll"><table class="briefing-table">
+    <thead><tr><th scope="col">Tên đồng bằng</th><th scope="col">Diện tích</th><th scope="col">Đặc điểm chính</th></tr></thead>
+    <tbody>
+      <tr><td>Sông Hồng</td><td class="num-cell"><mark class="kw">15000 km2</mark></td><td>Có hệ thống <mark class="kw">đê điều chống lũ dày đặc</mark></td></tr>
+      <tr><td>Sông Cửu Long</td><td class="num-cell"><mark class="kw">&gt;40000 km2</mark></td><td>Có hệ thống <mark class="kw">kênh rạch thoát nước chằng chịt</mark></td></tr>
+      <tr><td>Duyên Hải Miền Trung</td><td class="num-cell"><mark class="kw">15000 km2</mark></td><td>Bị <mark class="kw">chia cắt bởi nhiều dãy núi đâm ngang ra biển</mark></td></tr>
+    </tbody></table></div></div>
+</article></div>
+
+<!-- Câu 11 -->
+<div class="q-card-wrap is-wide" data-id="11" data-topic="bai3"><article class="q-card" id="card-11">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">11</span> <span class="topic-tag">Bài 3 · Khoáng sản</span> <span class="q-hint-tag">2 cách phân loại</span></div></div>
+  <h3 class="q-prompt">Câu 11. Kể tên một số loại tài nguyên khoáng sản được phân theo tính chất, công dụng và quá trình hình thành.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-11"><ul class="ans-list">
+    <li>Theo <strong>tính chất, công dụng:</strong> <mark class="kw">Kim loại</mark>, <mark class="kw">Phi kim loại</mark>, <mark class="kw">Năng lượng</mark></li>
+    <li>Theo <strong>quá trình hình thành:</strong> <mark class="kw">Ngoại sinh</mark>, <mark class="kw">Nội sinh</mark></li>
+  </ul></div>
+</article></div>
+
+
+<!-- Câu 12 -->
+<div class="q-card-wrap is-wide" data-id="12" data-topic="bai3"><article class="q-card" id="card-12">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">12</span> <span class="topic-tag">Bài 3 · Khoáng sản</span> <span class="q-hint-tag">Tự luận · 3 ý: cơ cấu · quy mô · phân bố</span></div></div>
+  <h3 class="q-prompt">Câu 12. Trình bày về đặc điểm chung của tài nguyên khoáng sản Việt Nam.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-12"></div>
+</article></div>
+
+<!-- Câu 13 -->
+<div class="q-card-wrap is-wide" data-id="13" data-topic="bai3"><article class="q-card" id="card-13">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">13</span> <span class="topic-tag">Bài 3 · Khoáng sản</span> <span class="q-hint-tag">Tự luận · 7 loại khoáng sản chủ yếu</span></div></div>
+  <h3 class="q-prompt">Câu 13. Trình bày về sự phân bố các loại khoáng sản chủ yếu ở nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-13"></div>
+</article></div>
+
+<!-- Câu 14 -->
+<div class="q-card-wrap is-wide" data-id="14" data-topic="bai3"><article class="q-card" id="card-14">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">14</span> <span class="topic-tag">Bài 3 · Khoáng sản</span> <span class="q-hint-tag">Tự luận · 5 giải pháp</span></div></div>
+  <h3 class="q-prompt">Câu 14. Trình bày về một số giải pháp sử dụng hợp lí tài nguyên khoáng sản.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-14"></div>
+</article></div>
+
+<!-- Câu 15 -->
+<div class="q-card-wrap is-wide" data-id="15" data-topic="bai2"><article class="q-card" id="card-15">
+  <div class="q-header"><div class="q-meta-left"><span class="index-num">15</span> <span class="topic-tag">Bài 2 · Địa hình</span> <span class="q-hint-tag">Tự luận · 9 ý · 3 khu vực</span></div></div>
+  <h3 class="q-prompt">Câu 15. Trình bày ảnh hưởng của các khu vực địa hình đến khai thác kinh tế ở nước ta.</h3>
+  <div class="q-controls"></div>
+  <div class="answer-panel" id="ans-15"></div>
+</article></div>
+
+<div class="empty-state" id="empty-state">
+  <h3>Không tìm thấy câu hỏi phù hợp</h3>
+  <p>Bộ lọc hoặc từ khóa hiện tại không khớp với câu hỏi nào trong danh sách 15 câu.</p>
+  <button type="button" class="btn btn-secondary" id="clear-filters-btn">Xóa tất cả bộ lọc</button>
+</div>
+</main>
+</div>
+<div class="tab-panel" id="tab-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+  <div class="panel-bar">
+    <div class="group">
+      <label class="chk"><input type="checkbox" id="qz-shq"> Xáo trộn câu hỏi</label>
+      <label class="chk"><input type="checkbox" id="qz-sha"> Xáo trộn đáp án</label>
+    </div>
+    <div class="group"><span class="stat" id="qz-stat"></span></div>
+  </div>
+  <div class="qz-list" id="qz-list"></div>
+  <div id="qz-result"></div>
+  <div class="panel-bar">
+    <div class="group">
+      <button class="btn btn-primary" id="qz-submit">Nộp bài</button>
+      <button class="btn btn-secondary" id="qz-retry-wrong">Làm lại các câu sai</button>
+      <button class="btn btn-secondary" id="qz-restart">Làm lại từ đầu</button>
+    </div>
+    <span class="stat" id="qz-best"></span>
+  </div>
+</div>
+<div class="tab-panel" id="tab-fill" role="tabpanel" aria-labelledby="tabbtn-fill" hidden>
+  <div class="panel-bar">
+    <div class="group">
+      <label class="field-label" for="fill-filter">Phạm vi</label>
+      <select class="sel" id="fill-filter"></select>
+      <label class="chk"><input type="checkbox" id="fill-hint"> Chế độ gợi ý (chữ cái đầu + độ dài)</label>
+    </div>
+    <div class="group">
+      <button class="btn btn-green" id="fill-check">Kiểm tra</button>
+      <button class="btn btn-secondary" id="fill-redo">Làm lại</button>
+    </div>
+  </div>
+  <div class="panel-bar"><span class="stat" id="fill-stat"></span><span class="dossier-meta">Không phân biệt hoa/thường; 15 000 = 15000; km2 = km²</span></div>
+  <div class="fill-grid" id="fill-list"></div>
+</div>
+<div class="tab-panel" id="tab-flash" role="tabpanel" aria-labelledby="tabbtn-flash" hidden>
+  <div class="fc-wrap">
+    <div class="fc-stats">
+      <div class="fc-bar" aria-hidden="true"><i id="fcb-m" style="background:var(--positive)"></i><i id="fcb-l" style="background:var(--primary-container)"></i><i id="fcb-r" style="background:var(--error)"></i></div>
+      <span class="stat" id="fc-stat"></span>
+    </div>
+    <div id="fc-main"></div>
+    <div class="group panel-bar">
+      <button class="btn btn-secondary" id="fc-onlywrong" aria-pressed="false">Chỉ ôn các thẻ hay sai</button>
+      <button class="btn btn-secondary" id="fc-restart">Học lại từ đầu</button>
+      <span class="dossier-meta">Space: lật · ← Chưa thuộc · → Đã thuộc</span>
+    </div>
+  </div>
+</div>
+
+
+<footer class="aside-box">
+  <span><strong>Nguồn nội dung:</strong> Đề cương &amp; Đáp án Ôn tập Cuối học kì I — Phân môn Địa lí lớp 8 (Kết nối tri thức), Trường THCS Từ Liêm 1 (Năm học 2026–2027).</span>
+  <span>Mẹo ôn tập: Bấm <strong>Ẩn tất cả đáp án</strong> và tắt <strong>Từ khóa nổi bật</strong> để tự kiểm tra trí nhớ.</span>
+</footer>
+</div><!-- /subject-geo -->
+<div id="subject-his" class="subject-space" hidden>
+<header>
+  <div class="dossier-bar"><div class="dossier-left"><span class="dossier-pill">Lịch sử 8 · Cuối kì I</span> <span class="dossier-meta">Trường THCS Từ Liêm 1 · Năm học 2026–2027</span></div><span class="dossier-meta">Nhóm A: Câu 1–20 · Nhóm B (bonus): Câu 21–30</span></div>
+  <h1 class="title">Đáp án Đề cương Ôn tập Cuối kì I — Lịch sử 8</h1>
+  <p class="standfirst">Bộ 30 câu trắc nghiệm trọng tâm từ Bài 2 đến Bài 8 (Kết nối tri thức) với 4 chế độ học: tra cứu đề cương, trắc nghiệm, điền khuyết từ khóa và flashcard. Dữ liệu và tiến độ tách biệt hoàn toàn với phân môn Địa lí.</p>
+</header>
+<section class="kpi-grid" aria-label="Tổng quan Lịch sử">
+  <div class="figure-card"><p class="kpi-label">Phạm vi kiến thức</p><p class="kpi-value">Bài 2 – 8</p><p class="kpi-sub">Cách mạng tư sản Pháp · Cách mạng công nghiệp · Đông Nam Á · Việt Nam thế kỉ XVI–XVIII</p></div>
+  <div class="figure-card"><p class="kpi-label">Số câu trắc nghiệm</p><p class="kpi-value">30 câu</p><p class="kpi-sub">20 câu chính (Nhóm A) · 10 câu bonus (Nhóm B)</p></div>
+  <div class="figure-card"><p class="kpi-label">Cần ôn lại</p><p class="kpi-value" id="h-kpi-r">0 câu</p><p class="kpi-sub">Đánh dấu cần ôn, làm sai gần nhất hoặc hay sai ở Flashcard</p></div>
+  <div class="figure-card"><p class="kpi-label">Tiến độ ghi nhớ</p><p class="kpi-value" id="h-kpi-m">0 / 30</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="h-kpi-bar"></div></div><p class="kpi-sub">Đánh dấu “Đã thuộc” hoặc thành thạo ở Flashcard</p></div>
+</section>
+<section class="panel-bar" aria-label="Bộ lọc câu hỏi">
+  <div class="group">
+    <label class="field-label" for="h-fg">Nhóm câu</label>
+    <select class="sel" id="h-fg"><option value="all">Tất cả 30 câu</option><option value="main">20 câu chính (Nhóm A)</option><option value="bonus">10 câu bonus (Nhóm B)</option></select>
+    <label class="field-label" for="h-fb">Bài học</label>
+    <select class="sel" id="h-fb"><option value="all">Tất cả bài</option><option value="2">Bài 2</option><option value="3">Bài 3</option><option value="4">Bài 4</option><option value="5">Bài 5</option><option value="6">Bài 6</option><option value="7">Bài 7</option><option value="8">Bài 8</option></select>
+    <label class="field-label" for="h-fs">Trạng thái</label>
+    <select class="sel" id="h-fs"><option value="all">Mọi trạng thái</option><option value="right">Câu đã làm đúng</option><option value="wrong">Câu đã làm sai</option><option value="mem">Câu đã nhớ</option><option value="rev">Câu cần ôn lại</option><option value="nw">Chưa làm trắc nghiệm</option></select>
+  </div>
+  <span class="stat" id="h-fcount"></span>
+  <p class="dossier-meta" id="h-fshelp" style="flex-basis:100%;margin:0" aria-live="polite"></p>
+</section>
+<nav class="tabbar" aria-label="Chế độ học Lịch sử">
+  <div class="tablist" role="tablist">
+    <button class="tab-btn" role="tab" id="htab-outline" aria-selected="true">1. Đề cương &amp; Từ khóa</button>
+    <button class="tab-btn" role="tab" id="htab-quiz" aria-selected="false">2. Trắc nghiệm</button>
+    <button class="tab-btn" role="tab" id="htab-fill" aria-selected="false">3. Điền khuyết từ khóa</button>
+    <button class="tab-btn" role="tab" id="htab-flash" aria-selected="false">4. Flashcard</button>
+  </div>
+  <button type="button" class="btn btn-secondary" id="h-reset"><span id="h-reset-lab">Đặt lại tiến độ Lịch sử</span></button>
+</nav>
+<div class="tab-panel" id="hp-outline" role="tabpanel">
+  <div class="panel-bar">
+    <input type="text" class="h-input" id="h-search" placeholder="Tìm câu hỏi hoặc từ khóa: Ma-lắc-ca, sông Gianh, 1627…" autocomplete="off" aria-label="Tìm kiếm">
+    <div class="group">
+      <button type="button" class="btn btn-primary" id="h-toggle-all">Ẩn tất cả đáp án</button>
+      <button type="button" class="btn btn-secondary" id="h-hl" aria-pressed="true">Từ khóa nổi bật: Bật</button>
+    </div>
+  </div>
+  <div class="qz-list" id="h-deck"></div>
+</div>
+<div class="tab-panel" id="hp-quiz" role="tabpanel" hidden>
+  <div class="panel-bar">
+    <div class="group"><label class="chk"><input type="checkbox" id="h-shq"> Xáo trộn câu hỏi</label><label class="chk"><input type="checkbox" id="h-sha"> Xáo trộn đáp án</label></div>
+    <span class="stat" id="h-qstat"></span>
+  </div>
+  <div class="qz-list" id="h-qlist"></div>
+  <div id="h-qres"></div>
+  <div class="panel-bar">
+    <div class="group"><button class="btn btn-primary" id="h-qsub">Nộp bài</button><button class="btn btn-secondary" id="h-qwrong">Làm lại các câu sai</button><button class="btn btn-secondary" id="h-qrestart">Làm lại từ đầu</button></div>
+    <span class="stat" id="h-qbest"></span>
+  </div>
+</div>
+<div class="tab-panel" id="hp-fill" role="tabpanel" hidden>
+  <div class="panel-bar">
+    <div class="group"><label class="chk"><input type="checkbox" id="h-hint"> Chế độ gợi ý (chữ cái đầu + độ dài)</label></div>
+    <div class="group"><button class="btn btn-green" id="h-check">Kiểm tra</button><button class="btn btn-secondary" id="h-redo">Làm lại</button></div>
+  </div>
+  <div class="panel-bar"><span class="stat" id="h-fstat"></span><span class="dossier-meta">Không phân biệt hoa/thường; XVIII = 18; 1 226 = 1226; dấu gạch tùy ý</span></div>
+  <div class="qz-list" id="h-flist"></div>
+</div>
+<div class="tab-panel" id="hp-flash" role="tabpanel" hidden>
+  <div class="fc-wrap">
+    <div class="fc-stats"><div class="fc-bar" aria-hidden="true"><i id="h-fcb-m" style="background:var(--positive)"></i><i id="h-fcb-l" style="background:var(--primary-container)"></i><i id="h-fcb-r" style="background:var(--error)"></i></div><span class="stat" id="h-fcstat"></span></div>
+    <div id="h-fcmain"></div>
+    <div class="group panel-bar"><button class="btn btn-secondary" id="h-fcwrong" aria-pressed="false">Chỉ ôn các thẻ hay sai</button><button class="btn btn-secondary" id="h-fcrestart">Học lại từ đầu</button><span class="dossier-meta">Space: lật · ← Chưa thuộc · → Đã thuộc</span></div>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+  var PROG = {12:1,13:1,14:1,15:1};
+  var STEPS = {"12": [{"g": null, "h": "<b>Cơ cấu:</b> Khoáng sản <mark class=\"kw\">phong phú và đa dạng</mark>, đã thăm dò được <mark class=\"kw\">hơn 60 loại</mark> gồm <mark class=\"kw\">năng lượng, kim loại, phi kim loại</mark>."}, {"g": null, "h": "<b>Quy mô:</b> Phần lớn các mỏ có trữ lượng <mark class=\"kw\">trung bình và nhỏ</mark>, gây khó khăn cho khai thác và quản lí."}, {"g": null, "h": "<b>Phân bố:</b> Phân bố ở nhiều nơi, tập trung chủ yếu ở <mark class=\"kw\">miền Bắc</mark>, <mark class=\"kw\">miền Trung</mark> và <mark class=\"kw\">Tây Nguyên</mark>."}], "13": [{"g": null, "h": "<b>Than đá:</b> Phân bố chủ yếu ở <mark class=\"kw\">bể than Quảng Ninh</mark>."}, {"g": null, "h": "<b>Dầu mỏ và khí tự nhiên:</b> Phân bố chủ yếu ở <mark class=\"kw\">vùng thềm lục địa phía đông nam</mark>."}, {"g": null, "h": "<b>Bô-xít:</b> Phân bố tập trung ở <mark class=\"kw\">Tây Nguyên</mark> (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum,...), ngoài ra còn có ở một số tỉnh phía bắc (Lạng Sơn, Cao Bằng, Hà Giang,...)."}, {"g": null, "h": "<b>Sắt:</b> Phân bố chủ yếu ở khu vực <mark class=\"kw\">Đông Bắc</mark> (Thái Nguyên, Lào Cai, Hà Giang),... và <mark class=\"kw\">Bắc Trung Bộ</mark> (Hà Tĩnh)."}, {"g": null, "h": "<b>A-pa-tít:</b> Phân bố tập trung ở <mark class=\"kw\">Lào Cai</mark>."}, {"g": null, "h": "<b>Ti-tan:</b> Phân bố rải rác ở ven biển từ <mark class=\"kw\">Quảng Ninh</mark> đến <mark class=\"kw\">Bà Rịa – Vũng Tàu</mark>."}, {"g": null, "h": "<b>Đá vôi:</b> Phân bố chủ yếu ở <mark class=\"kw\">vùng núi phía Bắc và Bắc Trung Bộ</mark>."}], "14": [{"g": null, "h": "Phát triển <mark class=\"kw\">điều tra, thăm dò</mark>; <mark class=\"kw\">khai thác, chế biến</mark>; giảm thiểu tác động tiêu cực đến <mark class=\"kw\">môi trường sinh thái và cảnh quan</mark>."}, {"g": null, "h": "Đẩy mạnh đầu tư, hình thành ngành khai thác, chế biến <mark class=\"kw\">đồng bộ, hiệu quả</mark> với <mark class=\"kw\">công nghệ tiên tiến, thiết bị hiện đại</mark>."}, {"g": null, "h": "Phát triển <mark class=\"kw\">công nghiệp chế biến</mark>, <mark class=\"kw\">hạn chế xuất khẩu khoáng sản thô</mark>."}, {"g": null, "h": "<mark class=\"kw\">Bảo vệ khoáng sản chưa khai thác</mark> và <mark class=\"kw\">sử dụng tiết kiệm</mark> tài nguyên khoáng sản."}, {"g": null, "h": "<mark class=\"kw\">Tuyên truyền, phổ biến, giáo dục pháp luật</mark> trong hoạt động khai thác và sử dụng khoáng sản."}], "15": [{"g": "1. Khu vực đồi núi", "h": "<b>Thế mạnh nông, lâm nghiệp:</b> Có <mark class=\"kw\">nguồn lâm sản phong phú</mark> phát triển lâm nghiệp; <mark class=\"kw\">đồng cỏ rộng lớn</mark> chăn nuôi <mark class=\"kw\">gia súc lớn</mark>; thổ nhưỡng và khí hậu thích hợp cho <mark class=\"kw\">cây công nghiệp lâu năm</mark>, cây ăn quả."}, {"g": "1. Khu vực đồi núi", "h": "<b>Thế mạnh công nghiệp:</b> Nguồn <mark class=\"kw\">khoáng sản phong phú, đa dạng</mark> phát triển công nghiệp khai thác khoáng sản, luyện kim; có tiềm năng <mark class=\"kw\">thuỷ điện</mark> rất lớn."}, {"g": "1. Khu vực đồi núi", "h": "<b>Thế mạnh du lịch:</b> Có <mark class=\"kw\">khí hậu mát mẻ</mark>, <mark class=\"kw\">cảnh quan đa dạng và đặc sắc</mark>."}, {"g": "1. Khu vực đồi núi", "h": "<b>Hạn chế:</b> <mark class=\"kw\">Giao thông khó khăn</mark> và cần chú ý công tác <mark class=\"kw\">phòng chống thiên tai</mark>."}, {"g": "2. Khu vực đồng bằng", "h": "<b>Thế mạnh chung &amp; hạ tầng:</b> Địa hình <mark class=\"kw\">bằng phẳng</mark>, <mark class=\"kw\">đất màu mỡ</mark> dẫn đến <mark class=\"kw\">dân cư đông đúc</mark>, thuận lợi xây dựng cơ sở hạ tầng, hình thành nhiều <mark class=\"kw\">trung tâm kinh tế</mark>."}, {"g": "2. Khu vực đồng bằng", "h": "<b>Thế mạnh nông nghiệp, thuỷ sản:</b> Là vùng trồng <mark class=\"kw\">cây lương thực, thực phẩm</mark>, chăn nuôi gia súc, gia cầm, <mark class=\"kw\">đánh bắt và nuôi trồng thuỷ sản</mark>."}, {"g": "2. Khu vực đồng bằng", "h": "<b>Hạn chế:</b> <mark class=\"kw\">Tài nguyên bị khai thác quá mức</mark>."}, {"g": "3. Khu vực bờ biển & thềm lục địa", "h": "<b>Thế mạnh:</b> Thuận lợi phát triển các <mark class=\"kw\">ngành kinh tế biển</mark>: khai thác, nuôi trồng thuỷ sản và làm muối; giao thông vận tải biển; khai thác năng lượng; du lịch biển đảo."}, {"g": "3. Khu vực bờ biển & thềm lục địa", "h": "<b>Hạn chế:</b> Chịu tác động bởi thiên tai như <mark class=\"kw\">bão, sạt lở bờ biển</mark>; cần chú ý <mark class=\"kw\">bảo vệ môi trường</mark>, bảo tồn <mark class=\"kw\">đa dạng sinh học</mark> của hệ sinh thái biển."}]};
+  var KEY = 'dia-li-8-on-tap-v1';
+  var state = { revealed:{}, steps:{12:0,13:0,14:0,15:0}, mastered:{}, highlightOn:true, topicFilter:'all', statusFilter:'all', searchQuery:'' };
+  IDS.forEach(function (id) { state.revealed[id] = true; });
+
+  var SVG_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s) return;
+      if (s.revealed) IDS.forEach(function (id) { if (typeof s.revealed[id] === 'boolean') state.revealed[id] = s.revealed[id]; });
+      if (s.steps) [12,13,14,15].forEach(function (id) { var v = s.steps[id]; if (typeof v === 'number') state.steps[id] = Math.max(0, Math.min(STEPS[id].length, v)); });
+      if (s.mastered) state.mastered = s.mastered;
+      if (typeof s.highlightOn === 'boolean') state.highlightOn = s.highlightOn;
+      if (typeof s.topicFilter === 'string') state.topicFilter = s.topicFilter;
+      if (typeof s.statusFilter === 'string') state.statusFilter = s.statusFilter;
+      if (typeof s.searchQuery === 'string') state.searchQuery = s.searchQuery;
+    } catch (e) {}
+  }
+
+  // Tạo nút điều khiển cho từng thẻ (tránh lặp mã HTML)
+  function buildCardControls() {
+    IDS.forEach(function (id) {
+      var header = document.querySelector('#card-' + id + ' .q-header');
+      var controls = document.querySelector('#card-' + id + ' .q-controls');
+      var mb = document.createElement('button');
+      mb.type = 'button'; mb.className = 'mastery-btn'; mb.id = 'master-btn-' + id;
+      mb.setAttribute('aria-pressed', 'false');
+      mb.innerHTML = SVG_CHECK + '<span>Đánh dấu đã thuộc</span>';
+      mb.addEventListener('click', function () { toggleMastered(id); });
+      header.appendChild(mb);
+      if (PROG[id]) { buildSteps(id, controls); return; }
+
+      var tb = document.createElement('button');
+      tb.type = 'button'; tb.className = 'toggle-answer-btn'; tb.id = 'toggle-btn-' + id;
+      tb.setAttribute('aria-controls', 'ans-' + id);
+      tb.innerHTML = '<span>Ẩn đáp án</span>';
+      tb.addEventListener('click', function () { toggleAnswer(id); });
+      controls.appendChild(tb);
+    });
+  }
+
+  function isOpen(id) { return PROG[id] ? state.steps[id] >= STEPS[id].length : !!state.revealed[id]; }
+  function buildSteps(id, controls) {
+    var N = STEPS[id].length, prev = null, html = '';
+    STEPS[id].forEach(function (s, i) {
+      html += '<div class="step-item" data-i="' + i + '">' + (s.g && s.g !== prev ? '<div class="step-group">' + s.g + '</div>' : '') + '<div>' + s.h + '</div></div>';
+      prev = s.g;
+    });
+    html += '<button type="button" class="step-ph" id="step-ph-' + id + '"></button>';
+    $('ans-' + id).innerHTML = html;
+    controls.classList.add('step-controls');
+    controls.innerHTML = '<div class="step-prog"><span class="step-lab" id="step-lab-' + id + '" aria-live="polite"></span><div class="progress-track"><div class="progress-fill" id="step-bar-' + id + '"></div></div></div>' +
+      '<div class="step-btns"><button type="button" class="btn btn-primary" id="step-fwd-' + id + '">Hiện ý tiếp theo (+1)</button>' +
+      '<button type="button" class="btn btn-secondary" id="step-back-' + id + '">Ẩn bớt (−1)</button>' +
+      '<button type="button" class="btn btn-secondary" id="step-all-' + id + '">Hiện tất cả ' + N + ' ý</button>' +
+      '<button type="button" class="btn btn-secondary" id="step-none-' + id + '">Ẩn hết</button></div>';
+    $('step-fwd-' + id).addEventListener('click', function () { setSteps(id, state.steps[id] + 1); });
+    $('step-ph-' + id).addEventListener('click', function () { setSteps(id, state.steps[id] + 1); });
+    $('step-back-' + id).addEventListener('click', function () { setSteps(id, state.steps[id] - 1); });
+    $('step-all-' + id).addEventListener('click', function () { setSteps(id, N); });
+    $('step-none-' + id).addEventListener('click', function () { setSteps(id, 0); });
+  }
+  function setSteps(id, v) { state.steps[id] = Math.max(0, Math.min(STEPS[id].length, v)); applySteps(id); updateGlobal(); save(); }
+  function applySteps(id) {
+    var N = STEPS[id].length, x = state.steps[id];
+    document.querySelectorAll('#ans-' + id + ' .step-item').forEach(function (el, i) { el.hidden = i >= x; });
+    var ph = $('step-ph-' + id);
+    ph.hidden = x >= N;
+    ph.textContent = 'Còn ' + (N - x) + ' ý nữa — Bấm “Hiện ý tiếp theo” để tự kiểm tra dòng kế tiếp';
+    $('step-lab-' + id).textContent = 'Đã hiện ' + x + ' / ' + N + ' ý';
+    $('step-bar-' + id).style.width = Math.round(x / N * 100) + '%';
+    $('step-fwd-' + id).disabled = x >= N; $('step-back-' + id).disabled = x <= 0;
+    $('step-all-' + id).disabled = x >= N; $('step-none-' + id).disabled = x <= 0;
+  }
+
+  function applyCard(id) {
+    var rev = !!state.revealed[id], mas = !!state.mastered[id];
+    if (PROG[id]) { applySteps(id); } else {
+    $('ans-' + id).hidden = !rev;
+    var tb = $('toggle-btn-' + id);
+    tb.setAttribute('aria-expanded', rev ? 'true' : 'false');
+    tb.firstChild.textContent = rev ? 'Ẩn đáp án' : 'Hiện đáp án'; }
+    $('card-' + id).classList.toggle('is-mastered', mas);
+    var mb = $('master-btn-' + id);
+    mb.setAttribute('aria-pressed', mas ? 'true' : 'false');
+    mb.querySelector('span').textContent = mas ? 'Đã thuộc' : 'Đánh dấu đã thuộc';
+  }
+
+  function updateGlobal() {
+    var allOpen = IDS.every(isOpen);
+    $('toggle-all-label').textContent = allOpen ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án';
+    $('app-root').classList.toggle('hide-highlights', !state.highlightOn);
+    $('highlight-btn').setAttribute('aria-pressed', state.highlightOn ? 'true' : 'false');
+    $('highlight-label').textContent = state.highlightOn ? 'Từ khóa nổi bật: Bật' : 'Từ khóa nổi bật: Tắt';
+    var n = IDS.filter(function (id) { return state.mastered[id]; }).length;
+    $('mastered-kpi').textContent = n + ' / ' + IDS.length;
+    $('mastered-bar').style.width = Math.round(n / IDS.length * 100) + '%';
+    $('mastered-sub').textContent = n === 0 ? 'Đánh dấu từng câu khi đã thuộc'
+      : n === IDS.length ? 'Đã hoàn thành toàn bộ ' + IDS.length + ' câu!' : 'Còn ' + (IDS.length - n) + ' câu cần ôn thêm';
+  }
+
+  function applyFilters() {
+    var q = norm(state.searchQuery.trim()), visible = 0;
+    IDS.forEach(function (id) {
+      var wrap = document.querySelector('.q-card-wrap[data-id="' + id + '"]');
+      var topicOk = state.topicFilter === 'all' || wrap.dataset.topic === state.topicFilter;
+      var m = !!state.mastered[id];
+      var statusOk = state.statusFilter === 'all' || (state.statusFilter === 'done' ? m : !m);
+      var searchOk = true;
+      if (q) {
+        // Chỉ tìm trong đề bài + nội dung đáp án (không tính chữ trên nút bấm)
+        var text = wrap.querySelector('.q-prompt').textContent + ' ' + wrap.querySelector('.answer-panel').textContent;
+        searchOk = norm(text).indexOf(q) !== -1;
+      }
+      var show = topicOk && statusOk && searchOk;
+      wrap.classList.toggle('is-hidden', !show);
+      if (show) visible++;
+    });
+    $('visible-count').textContent = 'Đang hiển thị ' + visible + ' / ' + IDS.length + ' câu';
+    $('empty-state').classList.toggle('is-visible', visible === 0);
+    document.querySelectorAll('.filter-chip[data-topic]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.topic === state.topicFilter ? 'true' : 'false');
+    });
+    document.querySelectorAll('.filter-chip[data-status]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.status === state.statusFilter ? 'true' : 'false');
+    });
+    $('clear-search-btn').hidden = state.searchQuery.trim().length === 0;
+  }
+
+  function toggleAnswer(id) { state.revealed[id] = !state.revealed[id]; applyCard(id); updateGlobal(); save(); }
+  function toggleMastered(id) { state.mastered[id] = !state.mastered[id]; applyCard(id); updateGlobal(); applyFilters(); save(); }
+  function toggleAll() {
+    var next = !IDS.every(isOpen);
+    IDS.forEach(function (id) { state.revealed[id] = next; if (PROG[id]) state.steps[id] = next ? STEPS[id].length : 0; applyCard(id); });
+    updateGlobal(); save();
+  }
+  function clearAllFilters() {
+    state.topicFilter = 'all'; state.statusFilter = 'all'; state.searchQuery = '';
+    $('search-input').value = '';
+    applyFilters(); save();
+  }
+
+  var resetTimer = null;
+  function resetProgress() {
+    var btn = $('reset-btn'), label = $('reset-label');
+    if (btn.dataset.armed !== 'true') {
+      btn.dataset.armed = 'true';
+      btn.classList.add('btn-danger-armed');
+      label.textContent = 'Bấm lần nữa để xác nhận';
+      resetTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm();
+    state.mastered = {}; state.highlightOn = true;
+    IDS.forEach(function (id) { state.revealed[id] = true; if (PROG[id]) state.steps[id] = 0; applyCard(id); });
+    clearAllFilters(); updateGlobal(); save();
+  }
+  function disarm() {
+    clearTimeout(resetTimer);
+    var btn = $('reset-btn');
+    btn.dataset.armed = 'false';
+    btn.classList.remove('btn-danger-armed');
+    $('reset-label').textContent = 'Đặt lại Đề cương';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    buildCardControls();
+    load();
+    $('search-input').value = state.searchQuery;
+    $('search-input').addEventListener('input', function (e) { state.searchQuery = e.target.value; applyFilters(); save(); });
+    $('clear-search-btn').addEventListener('click', function () { clearAllFilters_search(); });
+    function clearAllFilters_search() { state.searchQuery = ''; $('search-input').value = ''; $('search-input').focus(); applyFilters(); save(); }
+    $('toggle-all-btn').addEventListener('click', toggleAll);
+    $('highlight-btn').addEventListener('click', function () { state.highlightOn = !state.highlightOn; updateGlobal(); save(); });
+    $('reset-btn').addEventListener('click', resetProgress);
+    $('clear-filters-btn').addEventListener('click', clearAllFilters);
+    document.querySelectorAll('.filter-chip[data-topic]').forEach(function (b) {
+      b.addEventListener('click', function () { state.topicFilter = b.dataset.topic; applyFilters(); save(); });
+    });
+    document.querySelectorAll('.filter-chip[data-status]').forEach(function (b) {
+      b.addEventListener('click', function () { state.statusFilter = b.dataset.status; applyFilters(); save(); });
+    });
+    IDS.forEach(applyCard);
+    updateGlobal();
+    applyFilters();
+  });
+})();
+</script>
+<script>
+/* ================= DỮ LIỆU (dễ chỉnh sửa) ================= */
+/* 22 câu trắc nghiệm: [bài, câu hỏi, [đáp án ĐÚNG, sai, sai, sai], giải thích] */
+var QUIZ_DATA = [
+ ['Bài 1','Theo đề cương, điểm cực Bắc trên đất liền của nước ta có vĩ độ và thuộc tỉnh nào?',['23°23′B — Hà Giang (Tuyên Quang)','8°34′B — Cà Mau','102°9′Đ — Điện Biên','109°24′Đ — Khánh Hoà'],'Câu 1: Cực Bắc ở 23°23′B, tại Hà Giang (Tuyên Quang).'],
+ ['Bài 1','Điểm cực Tây và điểm cực Đông trên đất liền của nước ta lần lượt thuộc tỉnh nào?',['Điện Biên và Khánh Hoà','Hà Giang và Cà Mau','Cà Mau và Khánh Hoà','Điện Biên và Hà Giang'],'Câu 1: Cực Tây 102°9′Đ (Điện Biên); cực Đông 109°24′Đ (Khánh Hoà).'],
+ ['Bài 1','Các thành phố trực thuộc Trung ương tính đến hết năm 2025 gồm:',['Hà Nội, Hải Phòng, Huế, Đà Nẵng, TP HCM, Cần Thơ','Hà Nội, Hải Phòng, Vinh, Đà Nẵng, TP HCM, Cần Thơ','Hà Nội, Quảng Ninh, Huế, Đà Nẵng, Nha Trang, TP HCM','Hà Nội, Hải Phòng, Huế, Quy Nhơn, TP HCM, Cần Thơ'],'Câu 2: Hải Phòng, Hà Nội, Đà Nẵng, Huế, TP HCM, Cần Thơ.'],
+ ['Bài 1','Ảnh hưởng của vị trí địa lí đến khí hậu nước ta (Câu 3.1) thể hiện rõ nhất ở đặc điểm nào?',['Nằm hoàn toàn trong đới nóng bán cầu Bắc, vùng gió mùa châu Á, một năm có hai mùa rõ rệt','Nằm trong đới ôn hòa, có bốn mùa nóng lạnh đều nhau','Khô hạn quanh năm như các nước cùng vĩ độ ở Tây Á','Nằm ngoài vùng gió mùa châu Á, không phân mùa'],'Câu 3.1: đới nóng bán cầu Bắc, vùng gió mùa châu Á, một năm có hai mùa rõ rệt.'],
+ ['Bài 1','Đặc điểm của biển nước ta (Câu 3.2) là:',['Nằm trong vùng nhiệt đới, nhiệt độ nước tầng mặt cao, dòng biển di chuyển theo mùa, sinh vật phong phú','Nằm trong vùng ôn đới, nhiệt độ nước tầng mặt thấp, sinh vật nghèo nàn','Dòng biển chỉ chảy một chiều cố định quanh năm','Mùa đông mặt biển đóng băng nên ít sinh vật'],'Câu 3.2: vùng nhiệt đới, nhiệt độ nước tầng mặt cao, dòng biển di chuyển theo mùa, sinh vật biển phong phú, đa dạng.'],
+ ['Bài 1','Vì sao thành phần loài sinh vật nước ta rất phong phú (Câu 3.3)?',['Là nơi hội tụ nhiều luồng động, thực vật từ Hoa Nam, Hi-ma-lay-a, Ấn Độ – Mi-an-ma, Ma-lai-xi-a, In-đô-nê-xi-a','Chỉ có các loài bản địa, không có luồng sinh vật nào di cư tới','Chỉ nhận các loài từ vùng Bắc Cực xuống','Các loài sinh vật chỉ tập trung ở đồng bằng'],'Câu 3.3: nơi hội tụ nhiều luồng động, thực vật nên thành phần loài rất phong phú.'],
+ ['Bài 2','Ý nào KHÔNG thuộc các đặc điểm chính của địa hình Việt Nam?',['Đồng bằng chiếm ưu thế và hoàn toàn bằng phẳng','Đồi núi chiếm ưu thế','Có hai hướng: Tây Bắc – Đông Nam và vòng cung','Tính chất phân bậc rõ rệt, chịu tác động của khí hậu và con người'],'Câu 4: đồi núi mới là dạng địa hình chiếm ưu thế.'],
+ ['Bài 2','Tỉ lệ diện tích đồi núi và núi cao ở nước ta là:',['Đồi núi chiếm 3/4 diện tích (chủ yếu đồi núi thấp), núi cao khoảng 1%','Đồi núi chiếm 1/4 diện tích, núi cao 10%','Đồi núi chiếm 2/3 diện tích, núi cao 5%','Đồi núi chiếm 1/2 diện tích, núi cao 25%'],'Câu 5: đồi núi chiếm 3/4 diện tích, chủ yếu đồi núi thấp, núi cao 1%.'],
+ ['Bài 2','Đồng bằng nước ta chiếm khoảng bao nhiêu diện tích và có đặc điểm gì?',['1/4 diện tích và bị chia cắt','1/2 diện tích và nối liền thành một dải','3/4 diện tích và tập trung ở miền núi','1% diện tích cả nước'],'Câu 5: đồng bằng chiếm 1/4 diện tích, bị chia cắt.'],
+ ['Bài 2','Hai hướng chính của địa hình nước ta là:',['Tây Bắc – Đông Nam và vòng cung','Bắc – Nam và Đông – Tây','Đông Bắc – Tây Nam và Bắc – Nam','Hướng ngang và hướng kinh tuyến'],'Câu 6: hướng Tây Bắc – Đông Nam và hướng vòng cung.'],
+ ['Bài 2','Những vùng núi nào mang hướng vòng cung tiêu biểu?',['Đông Bắc và Trường Sơn Nam','Hoàng Liên Sơn và Trường Sơn Bắc','Tây Bắc và Hoàng Liên Sơn','Hoàng Liên Sơn và Đông Bắc'],'Câu 6: hướng vòng cung: Trường Sơn Nam, Đông Bắc. (Hoàng Liên Sơn, Trường Sơn Bắc theo hướng TB – ĐN.)'],
+ ['Bài 2','Thứ tự các bậc địa hình kế tiếp nhau từ đất liền ra biển là:',['Núi đồi → Đồng bằng → Bờ biển → Thềm lục địa','Đồng bằng → Núi đồi → Bờ biển → Thềm lục địa','Bờ biển → Đồng bằng → Núi đồi → Thềm lục địa','Thềm lục địa → Bờ biển → Đồng bằng → Núi đồi'],'Câu 7: Núi đồi → Đồng bằng → Bờ biển → Thềm lục địa.'],
+ ['Bài 2','Bờ biển nước ta dài bao nhiêu và gồm mấy loại?',['3260 km; bờ biển bồi tụ và bờ biển mài mòn','4600 km; bờ biển kiến tạo và nhân tạo','2360 km; bờ biển cát và bờ biển đá vôi','1400 km; bờ biển nông và bờ biển sâu'],'Câu 8: dài 3260 km, gồm 2 loại: bồi tụ và mài mòn.'],
+ ['Bài 2','Đặc điểm thềm lục địa nước ta khác nhau giữa các miền như thế nào?',['Nông và mở rộng ở Bắc Bộ, Nam Bộ; hẹp và sâu ở Trung Bộ','Nông và mở rộng ở Trung Bộ; hẹp và sâu ở Bắc Bộ, Nam Bộ','Đều hẹp và sâu ở cả ba miền','Đều nông và rộng như nhau ở cả ba miền'],'Câu 8: nông và mở rộng ở Bắc Bộ, Nam Bộ; hẹp, sâu ở Trung Bộ.'],
+ ['Bài 2','Theo bảng Câu 9, vùng núi nào có địa hình thấp nhất nước ta (độ cao trung bình dưới 1000m)?',['Đông Bắc','Tây Bắc','Trường Sơn Bắc','Trường Sơn Nam'],'Câu 9: Đông Bắc — vòng cung, trung bình dưới 1000m, địa hình thấp nhất nước ta.'],
+ ['Bài 2','Theo bảng Câu 9, vùng núi Tây Bắc có hướng núi và đặc điểm chính là:',['Hướng Tây Bắc – Đông Nam; địa hình cao nhất nước ta','Hướng vòng cung; địa hình thấp nhất nước ta','Hướng Đông – Tây; chủ yếu là đồi thấp','Hướng vòng cung; độ cao trung bình dưới 1000m'],'Câu 9: Tây Bắc — Tây Bắc – Đông Nam, trung bình 1000m, địa hình cao nhất nước ta.'],
+ ['Bài 2','Hai vùng núi có hướng Tây Bắc – Đông Nam trong bảng Câu 9 là:',['Tây Bắc và Trường Sơn Bắc','Đông Bắc và Trường Sơn Nam','Đông Bắc và Tây Bắc','Trường Sơn Bắc và Trường Sơn Nam'],'Câu 9: Tây Bắc và Trường Sơn Bắc hướng TB – ĐN; Đông Bắc và Trường Sơn Nam hướng vòng cung.'],
+ ['Bài 2','Đồng bằng có diện tích > 40000 km2 và hệ thống kênh rạch thoát nước chằng chịt là:',['Đồng bằng sông Cửu Long','Đồng bằng sông Hồng','Đồng bằng duyên hải miền Trung','Đồng bằng Thanh Hóa'],'Câu 10: Sông Cửu Long, > 40000 km2, kênh rạch thoát nước chằng chịt.'],
+ ['Bài 2','Đặc điểm nổi bật của Đồng bằng sông Hồng (15000 km2) là:',['Có hệ thống đê điều chống lũ dày đặc','Bị chia cắt bởi nhiều dãy núi đâm ngang ra biển','Không có đê, kênh rạch chằng chịt','Địa hình cao trung bình trên 1000m'],'Câu 10: Sông Hồng — 15000 km2, hệ thống đê điều chống lũ dày đặc.'],
+ ['Bài 2','Đồng bằng duyên hải miền Trung có đặc điểm chính nào?',['Bị chia cắt bởi nhiều dãy núi đâm ngang ra biển','Có hệ thống đê điều chống lũ dài nhất cả nước','Là đồng bằng châu thổ rộng lớn nhất cả nước','Có hệ thống kênh rạch thoát nước chằng chịt'],'Câu 10: Duyên hải Miền Trung bị chia cắt bởi nhiều dãy núi đâm ngang ra biển.'],
+ ['Bài 3','Theo tính chất, công dụng, tài nguyên khoáng sản chia thành các nhóm:',['Kim loại, Phi kim loại, Năng lượng','Nội sinh, Ngoại sinh, Hỗn hợp','Rắn, lỏng, khí','Trữ lượng lớn, vừa, nhỏ'],'Câu 11: Kim loại, Phi kim loại, Năng lượng.'],
+ ['Bài 3','Theo quá trình hình thành, khoáng sản gồm hai nhóm:',['Ngoại sinh và Nội sinh','Kim loại và Phi kim loại','Năng lượng và vật liệu xây dựng','Trên đất liền và ngoài thềm lục địa'],'Câu 11: Ngoại sinh, Nội sinh.'],
+ ["Bài 3", "Đến nay nước ta đã thăm dò được khoảng bao nhiêu loại khoáng sản?", ["Hơn 60 loại, gồm năng lượng, kim loại, phi kim loại", "Khoảng 20 loại, chỉ gồm kim loại", "Hơn 600 loại, gồm năng lượng và phi kim loại", "Khoảng 6 loại, chỉ gồm năng lượng"], "Câu 12: khoáng sản phong phú, đa dạng, đã thăm dò được hơn 60 loại gồm năng lượng, kim loại, phi kim loại."],
+ ["Bài 3", "Đặc điểm quy mô và nơi tập trung chủ yếu của các mỏ khoáng sản nước ta là:", ["Phần lớn mỏ có trữ lượng trung bình và nhỏ; tập trung ở miền Bắc, miền Trung và Tây Nguyên", "Phần lớn mỏ có trữ lượng rất lớn; tập trung ở đồng bằng sông Cửu Long", "Phần lớn mỏ có trữ lượng lớn; tập trung ở miền Nam và hải đảo", "Mỏ nhỏ, chỉ phân bố duy nhất ở miền Bắc"], "Câu 12: phần lớn mỏ trung bình và nhỏ (khó khai thác, quản lí); tập trung chủ yếu ở miền Bắc, miền Trung và Tây Nguyên."],
+ ["Bài 3", "Than đá nước ta phân bố chủ yếu ở đâu?", ["Bể than Quảng Ninh", "Tây Nguyên", "Lào Cai", "Vùng thềm lục địa phía đông nam"], "Câu 13: than đá phân bố chủ yếu ở bể than Quảng Ninh."],
+ ["Bài 3", "Dầu mỏ và khí tự nhiên nước ta phân bố chủ yếu ở đâu?", ["Vùng thềm lục địa phía đông nam", "Bể than Quảng Ninh", "Tây Nguyên", "Vùng núi phía Bắc và Bắc Trung Bộ"], "Câu 13: dầu mỏ và khí tự nhiên phân bố chủ yếu ở vùng thềm lục địa phía đông nam."],
+ ["Bài 3", "Bô-xít nước ta phân bố chủ yếu ở đâu?", ["Tập trung ở Tây Nguyên (ngoài ra có ở một số tỉnh phía bắc)", "Đông Bắc và Bắc Trung Bộ", "Lào Cai", "Vùng thềm lục địa phía đông nam"], "Câu 13: bô-xít tập trung ở Tây Nguyên, ngoài ra còn có ở một số tỉnh phía bắc."],
+ ["Bài 3", "Sắt nước ta phân bố chủ yếu ở đâu?", ["Đông Bắc (Thái Nguyên, Lào Cai, Hà Giang) và Bắc Trung Bộ (Hà Tĩnh)", "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)", "Bể than Quảng Ninh", "Vùng thềm lục địa phía đông nam"], "Câu 13: sắt phân bố chủ yếu ở Đông Bắc và Bắc Trung Bộ (Hà Tĩnh)."],
+ ["Bài 3", "A-pa-tít nước ta phân bố tập trung ở đâu?", ["Tập trung ở Lào Cai", "Tập trung ở Tây Nguyên", "Tập trung ở bể than Quảng Ninh", "Rải rác ở ven biển miền Trung"], "Câu 13: a-pa-tít phân bố tập trung ở Lào Cai."],
+ ["Bài 3", "Ti-tan nước ta phân bố chủ yếu ở đâu?", ["Rải rác ven biển từ Quảng Ninh đến Bà Rịa – Vũng Tàu", "Tập trung ở Lào Cai", "Tập trung ở Tây Nguyên", "Vùng núi phía Bắc và Bắc Trung Bộ"], "Câu 13: ti-tan phân bố rải rác ở ven biển từ Quảng Ninh đến Bà Rịa – Vũng Tàu."],
+ ["Bài 3", "Đá vôi nước ta phân bố chủ yếu ở đâu?", ["Vùng núi phía Bắc và Bắc Trung Bộ", "Vùng thềm lục địa phía đông nam", "Tây Nguyên", "Ven biển từ Quảng Ninh đến Bà Rịa – Vũng Tàu"], "Câu 13: đá vôi phân bố chủ yếu ở vùng núi phía Bắc và Bắc Trung Bộ."],
+ ["Bài 3", "Giải pháp trọng tâm về chế biến để sử dụng hợp lí khoáng sản là:", ["Phát triển công nghiệp chế biến, hạn chế xuất khẩu khoáng sản thô", "Đẩy mạnh xuất khẩu khoáng sản thô để thu ngoại tệ", "Dừng hoàn toàn khai thác và chế biến", "Chỉ khai thác thủ công, không đầu tư công nghệ"], "Câu 14: phát triển công nghiệp chế biến, hạn chế xuất khẩu khoáng sản thô."],
+ ["Bài 2", "Thế mạnh nổi bật của khu vực đồi núi đối với khai thác kinh tế là:", ["Lâm nghiệp, chăn nuôi gia súc lớn, cây công nghiệp lâu năm, thuỷ điện và du lịch", "Trồng cây lương thực, thực phẩm và đánh bắt thuỷ sản", "Giao thông vận tải biển và làm muối", "Dân cư đông đúc, hạ tầng thuận lợi nhất cả nước"], "Câu 15 (đồi núi): lâm sản, đồng cỏ chăn nuôi gia súc lớn, cây công nghiệp lâu năm, khoáng sản, thuỷ điện, du lịch."],
+ ["Bài 2", "Hạn chế của khu vực đồng bằng trong khai thác kinh tế là:", ["Tài nguyên bị khai thác quá mức", "Giao thông khó khăn, cần phòng chống thiên tai", "Chịu tác động của bão, sạt lở bờ biển", "Thiếu đất màu mỡ để trồng cây lương thực"], "Câu 15 (đồng bằng): hạn chế là tài nguyên bị khai thác quá mức."]
+];
+/* 20 flashcard: [bài, mặt trước, mặt sau (mark.kw = từ khóa tô vàng gốc)] */
+var K=function(s){return '<mark class="kw">'+s+'</mark>';};
+var FC_DATA = [
+ ['Bài 1','Tọa độ <b>Cực Bắc</b> và <b>Cực Nam</b> trên đất liền? (Câu 1)','Cực Bắc: '+K('23°23′B')+' — '+K('Hà Giang (Tuyên Quang)')+'<br>Cực Nam: '+K('8°34′B')+' — '+K('Cà Mau')],
+ ['Bài 1','Tọa độ <b>Cực Tây</b> và <b>Cực Đông</b> trên đất liền? (Câu 1)','Cực Tây: '+K('102°9′Đ')+' — '+K('Điện Biên')+'<br>Cực Đông: '+K('109°24′Đ')+' — '+K('Khánh Hoà')],
+ ['Bài 1','Kể tên <b>các thành phố trực thuộc Trung ương</b> tính đến hết năm 2025? (Câu 2)',K('Hải Phòng')+', '+K('Hà Nội')+'<br>'+K('Đà Nẵng')+', '+K('Huế')+'<br>'+K('TP HCM')+', '+K('Cần Thơ')],
+ ['Bài 1','Ảnh hưởng của vị trí địa lí đến <b>khí hậu</b> (Câu 3.1)?','Nằm hoàn toàn trong '+K('đới nóng')+' của '+K('bán cầu Bắc')+', trong '+K('vùng gió mùa châu Á')+', một năm có '+K('hai mùa rõ rệt')+'.'],
+ ['Bài 1','Ảnh hưởng của vị trí địa lí đến <b>biển</b> (Câu 3.2)?','Biển nằm trong '+K('vùng nhiệt đới')+', có '+K('nhiệt độ nước biển ở tầng mặt cao')+', các '+K('dòng biển di chuyển theo mùa')+' nên '+K('sinh vật biển phong phú, đa dạng')+'.'],
+ ['Bài 1','Ảnh hưởng của vị trí địa lí đến <b>sinh vật</b> (Câu 3.3)?','Nơi '+K('hội tụ của nhiều luồng động, thực vật')+' từ '+K('Hoa Nam (Trung Quốc)')+', '+K('Hi-ma-lay-a')+', '+K('Ấn Độ – Mi-an-ma')+', '+K('Ma-lai-xi-a, In-đô-nê-xi-a')+' nên '+K('thành phần loài sinh vật')+' '+K('rất phong phú')+'.'],
+ ['Bài 2','Các <b>đặc điểm chính</b> của địa hình nước ta? (Câu 4)',K('Đồi núi ưu thế')+'<br>'+K('2 hướng')+': '+K('Tây Bắc – Đông Nam (TB – ĐN)')+', '+K('Vòng cung')+'<br>'+K('Tính chất (T/c) phân bậc rõ rệt')+'<br>Chịu '+K('tác động (tđ) của khí hậu và con người')],
+ ['Bài 2','Địa hình <b>đồi núi chiếm ưu thế</b>: tỉ lệ và phạm vi? (Câu 5)','Chiếm '+K('3/4')+' diện tích, chủ yếu '+K('đồi núi thấp')+', '+K('1%')+' núi cao<br>Chạy dài từ '+K('Tây Bắc → Nam Bộ')+'<br>'+K('Đồng bằng (ĐB)')+' chiếm '+K('1/4')+' diện tích, '+K('bị chia cắt')],
+ ['Bài 2','Dãy/vùng núi tiêu biểu cho <b>2 hướng chính</b> của địa hình? (Câu 6)','Hướng '+K('Tây Bắc – Đông Nam (TB – ĐN)')+': '+K('Hoàng Liên Sơn (HLS)')+', '+K('Trường Sơn Bắc')+',…<br>Hướng '+K('Vòng cung')+': '+K('Trường Sơn Nam')+', '+K('Đông Bắc')],
+ ['Bài 2','Thứ tự <b>4 bậc địa hình</b> kế tiếp nhau (Câu 7)?',K('Núi đồi')+' → '+K('Đồng bằng (ĐB)')+' → '+K('Bờ biển')+' → '+K('Thềm lục địa (thềm lđ)')],
+ ['Bài 2','Chiều dài và <b>2 loại bờ biển</b> nước ta? (Câu 8)','Dài '+K('3260 km')+', gồm 2 loại: '+K('bồi tụ')+', '+K('mài mòn')],
+ ['Bài 2','Đặc điểm <b>thềm lục địa</b> các miền? (Câu 8)',K('Nông và mở rộng')+' ở '+K('Bắc Bộ, Nam Bộ')+'<br>'+K('Hẹp, sâu')+' ở '+K('Trung Bộ')],
+ ['Bài 2','Vùng núi <b>Đông Bắc</b>: hướng, độ cao, đặc điểm? (Câu 9)','Hướng '+K('Vòng cung')+'; độ cao '+K('Trung bình dưới 1000m')+'; '+K('Địa hình thấp nhất nước ta')],
+ ['Bài 2','Vùng núi <b>Tây Bắc</b>: hướng, độ cao, đặc điểm? (Câu 9)','Hướng '+K('Tây Bắc - Đông Nam')+'; độ cao '+K('Trung bình 1000m')+'; '+K('Địa hình cao nhất nước ta')],
+ ['Bài 2','Hướng và độ cao của <b>Trường Sơn Bắc</b> và <b>Trường Sơn Nam</b>? (Câu 9)','Trường Sơn Bắc: hướng '+K('Tây Bắc - Đông Nam')+', '+K('Trung bình 1000m')+'<br>Trường Sơn Nam: hướng '+K('Vòng cung')+', '+K('Trung bình 1000m')],
+ ['Bài 2','<b>Đồng bằng sông Hồng</b>: diện tích và đặc điểm? (Câu 10)','Diện tích '+K('15000 km2')+'; có hệ thống '+K('đê điều chống lũ dày đặc')],
+ ['Bài 2','<b>Đồng bằng sông Cửu Long</b>: diện tích và đặc điểm? (Câu 10)','Diện tích '+K('&gt;40000 km2')+'; có hệ thống '+K('kênh rạch thoát nước chằng chịt')],
+ ['Bài 2','<b>Đồng bằng duyên hải miền Trung</b>: diện tích và đặc điểm? (Câu 10)','Diện tích '+K('15000 km2')+'; bị '+K('chia cắt bởi nhiều dãy núi đâm ngang ra biển')],
+ ['Bài 3','Phân loại khoáng sản theo <b>tính chất, công dụng</b>? (Câu 11)','3 nhóm: '+K('Kim loại')+', '+K('Phi kim loại')+', '+K('Năng lượng')],
+ ['Bài 3','Phân loại khoáng sản theo <b>quá trình hình thành</b>? (Câu 11)','2 nhóm: '+K('Ngoại sinh')+', '+K('Nội sinh')],
+ ["Bài 3", "Nêu <b>3 đặc điểm chung</b> của tài nguyên khoáng sản Việt Nam: cơ cấu, quy mô, phân bố? (Câu 12)", "<b>Cơ cấu:</b> Khoáng sản <mark class=\"kw\">phong phú và đa dạng</mark>, đã thăm dò được <mark class=\"kw\">hơn 60 loại</mark> gồm <mark class=\"kw\">năng lượng, kim loại, phi kim loại</mark>.<br><b>Quy mô:</b> Phần lớn các mỏ có trữ lượng <mark class=\"kw\">trung bình và nhỏ</mark>, gây khó khăn cho khai thác và quản lí.<br><b>Phân bố:</b> Phân bố ở nhiều nơi, tập trung chủ yếu ở <mark class=\"kw\">miền Bắc</mark>, <mark class=\"kw\">miền Trung</mark> và <mark class=\"kw\">Tây Nguyên</mark>."],
+ ["Bài 3", "Nơi phân bố của <b>Than đá</b>? (Câu 13)", "Phân bố chủ yếu ở <mark class=\"kw\">bể than Quảng Ninh</mark>."],
+ ["Bài 3", "Nơi phân bố của <b>Dầu mỏ và khí tự nhiên</b>? (Câu 13)", "Phân bố chủ yếu ở <mark class=\"kw\">vùng thềm lục địa phía đông nam</mark>."],
+ ["Bài 3", "Nơi phân bố của <b>Bô-xít</b>? (Câu 13)", "Phân bố tập trung ở <mark class=\"kw\">Tây Nguyên</mark> (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum,...), ngoài ra còn có ở một số tỉnh phía bắc (Lạng Sơn, Cao Bằng, Hà Giang,...)."],
+ ["Bài 3", "Nơi phân bố của <b>Sắt</b>? (Câu 13)", "Phân bố chủ yếu ở khu vực <mark class=\"kw\">Đông Bắc</mark> (Thái Nguyên, Lào Cai, Hà Giang),... và <mark class=\"kw\">Bắc Trung Bộ</mark> (Hà Tĩnh)."],
+ ["Bài 3", "Nơi phân bố của <b>A-pa-tít</b>? (Câu 13)", "Phân bố tập trung ở <mark class=\"kw\">Lào Cai</mark>."],
+ ["Bài 3", "Nơi phân bố của <b>Ti-tan</b>? (Câu 13)", "Phân bố rải rác ở ven biển từ <mark class=\"kw\">Quảng Ninh</mark> đến <mark class=\"kw\">Bà Rịa – Vũng Tàu</mark>."],
+ ["Bài 3", "Nơi phân bố của <b>Đá vôi</b>? (Câu 13)", "Phân bố chủ yếu ở <mark class=\"kw\">vùng núi phía Bắc và Bắc Trung Bộ</mark>."],
+ ["Bài 3", "Nêu <b>5 giải pháp</b> sử dụng hợp lí tài nguyên khoáng sản? (Câu 14)", "• Phát triển <mark class=\"kw\">điều tra, thăm dò</mark>; <mark class=\"kw\">khai thác, chế biến</mark>; giảm thiểu tác động tiêu cực đến <mark class=\"kw\">môi trường sinh thái và cảnh quan</mark>.<br>• Đẩy mạnh đầu tư, hình thành ngành khai thác, chế biến <mark class=\"kw\">đồng bộ, hiệu quả</mark> với <mark class=\"kw\">công nghệ tiên tiến, thiết bị hiện đại</mark>.<br>• Phát triển <mark class=\"kw\">công nghiệp chế biến</mark>, <mark class=\"kw\">hạn chế xuất khẩu khoáng sản thô</mark>.<br>• <mark class=\"kw\">Bảo vệ khoáng sản chưa khai thác</mark> và <mark class=\"kw\">sử dụng tiết kiệm</mark> tài nguyên khoáng sản.<br>• <mark class=\"kw\">Tuyên truyền, phổ biến, giáo dục pháp luật</mark> trong hoạt động khai thác và sử dụng khoáng sản."],
+ ["Bài 2", "Ảnh hưởng của khu vực <b>đồi núi</b> đến khai thác kinh tế? (Câu 15)", "• <b>Thế mạnh nông, lâm nghiệp:</b> Có <mark class=\"kw\">nguồn lâm sản phong phú</mark> phát triển lâm nghiệp; <mark class=\"kw\">đồng cỏ rộng lớn</mark> chăn nuôi <mark class=\"kw\">gia súc lớn</mark>; thổ nhưỡng và khí hậu thích hợp cho <mark class=\"kw\">cây công nghiệp lâu năm</mark>, cây ăn quả.<br>• <b>Thế mạnh công nghiệp:</b> Nguồn <mark class=\"kw\">khoáng sản phong phú, đa dạng</mark> phát triển công nghiệp khai thác khoáng sản, luyện kim; có tiềm năng <mark class=\"kw\">thuỷ điện</mark> rất lớn.<br>• <b>Thế mạnh du lịch:</b> Có <mark class=\"kw\">khí hậu mát mẻ</mark>, <mark class=\"kw\">cảnh quan đa dạng và đặc sắc</mark>.<br>• <b>Hạn chế:</b> <mark class=\"kw\">Giao thông khó khăn</mark> và cần chú ý công tác <mark class=\"kw\">phòng chống thiên tai</mark>."],
+ ["Bài 2", "Ảnh hưởng của khu vực <b>đồng bằng</b> đến khai thác kinh tế? (Câu 15)", "• <b>Thế mạnh chung &amp; hạ tầng:</b> Địa hình <mark class=\"kw\">bằng phẳng</mark>, <mark class=\"kw\">đất màu mỡ</mark> dẫn đến <mark class=\"kw\">dân cư đông đúc</mark>, thuận lợi xây dựng cơ sở hạ tầng, hình thành nhiều <mark class=\"kw\">trung tâm kinh tế</mark>.<br>• <b>Thế mạnh nông nghiệp, thuỷ sản:</b> Là vùng trồng <mark class=\"kw\">cây lương thực, thực phẩm</mark>, chăn nuôi gia súc, gia cầm, <mark class=\"kw\">đánh bắt và nuôi trồng thuỷ sản</mark>.<br>• <b>Hạn chế:</b> <mark class=\"kw\">Tài nguyên bị khai thác quá mức</mark>."],
+ ["Bài 2", "Ảnh hưởng của khu vực <b>bờ biển &amp; thềm lục địa</b> đến khai thác kinh tế? (Câu 15)", "• <b>Thế mạnh:</b> Thuận lợi phát triển các <mark class=\"kw\">ngành kinh tế biển</mark>: khai thác, nuôi trồng thuỷ sản và làm muối; giao thông vận tải biển; khai thác năng lượng; du lịch biển đảo.<br>• <b>Hạn chế:</b> Chịu tác động bởi thiên tai như <mark class=\"kw\">bão, sạt lở bờ biển</mark>; cần chú ý <mark class=\"kw\">bảo vệ môi trường</mark>, bảo tồn <mark class=\"kw\">đa dạng sinh học</mark> của hệ sinh thái biển."]
+];
+
+/* ================= LOGIC ================= */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEYS={tab:'dl8-tab',quiz:'dl8-quiz-v1',fc:'dl8-fc-v1',fill:'dl8-fill-v2',legacy:'dia-li-8-on-tap-v1'};
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var r=[];for(var i=0;i<n;i++)r.push(i);return r}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var curTab='outline';
+
+/* ---- Tabs ---- */
+var TABS=['outline','quiz','fill','flash'];
+function showTab(t){curTab=t;TABS.forEach(function(x){$('tab-'+x).hidden=x!==t;var b=$('tabbtn-'+x);b.setAttribute('aria-selected',x===t?'true':'false')});lsSet(KEYS.tab,t);}
+
+/* ================= TRẮC NGHIỆM ================= */
+var Q=lsGet(KEYS.quiz,null)||{shq:true,sha:true,order:[],perm:{},ans:{},submitted:false,best:null};
+if(Q.n!==QUIZ_DATA.length){Q.order=[];Q.perm={};Q.ans={};Q.submitted=false;Q.resultSaved=false;Q.n=QUIZ_DATA.length}
+function newRun(list){
+  Q.order=Q.shq?shuffle(list):list.slice();Q.perm={};Q.ans={};Q.submitted=false;
+  Q.order.forEach(function(i){Q.perm[i]=Q.sha?shuffle(range(4)):range(4)});
+  qSave();renderQuiz();
+}
+function qSave(){lsSet(KEYS.quiz,Q)}
+function isWrong(i){var a=Q.ans[i];return a===undefined?Q.submitted:a!==0}
+function cardHTML(i,n){
+  var d=QUIZ_DATA[i],a=Q.ans[i],done=a!==undefined||Q.submitted,right=a===0;
+  var h='<div class="q-header"><div class="q-meta-left"><span class="index-num">'+String(n+1).padStart(2,'0')+'</span><span class="topic-tag">'+d[0]+'</span></div></div><h3 class="q-prompt">'+esc(d[1])+'</h3><div class="qz-opts">';
+  Q.perm[i].forEach(function(o,pos){
+    var cls='opt';if(done){if(o===0)cls+=' correct';else if(o===a)cls+=' wrong'}
+    h+='<button type="button" class="'+cls+'" data-q="'+i+'" data-o="'+o+'"'+(done?' disabled':'')+'><b>'+'ABCD'[pos]+'.</b><span>'+esc(d[2][o])+'</span></button>';
+  });
+  h+='</div>';
+  if(done){h+='<div class="qz-expl"><span class="verdict">'+(right?'✓ Chính xác.':(a===undefined?'✗ Chưa trả lời.':'✗ Sai.'))+'</span>'+(right?'':' Đáp án đúng: <b>'+esc(d[2][0])+'</b>.')+'<br>'+esc(d[3])+'</div>'}
+  return h;
+}
+function cardClass(i){var a=Q.ans[i];return 'qz-card'+(a===undefined?(Q.submitted?' is-wrong':''):(a===0?' is-right':' is-wrong'))}
+function renderQuiz(){
+  $('qz-shq').checked=Q.shq;$('qz-sha').checked=Q.sha;
+  if(!Q.order.length){Q.order=Q.shq?shuffle(range(QUIZ_DATA.length)):range(QUIZ_DATA.length);Q.order.forEach(function(i){Q.perm[i]=Q.sha?shuffle(range(4)):range(4)})}
+  var list=$('qz-list');list.innerHTML='';
+  Q.order.forEach(function(i,n){var c=document.createElement('article');c.id='qz-'+i;c.className=cardClass(i);c.innerHTML=cardHTML(i,n);list.appendChild(c)});
+  updateQuizStat();
+}
+function updateQuizStat(){
+  var tot=Q.order.length,answered=Q.order.filter(function(i){return Q.ans[i]!==undefined}).length;
+  var right=Q.order.filter(function(i){return Q.ans[i]===0}).length;
+  var finished=Q.submitted||answered===tot;
+  $('qz-stat').textContent='Đã làm '+answered+'/'+tot+' · Đúng '+right+' · Sai '+(answered-right);
+  var wrongN=Q.order.filter(isWrong).length;
+  $('qz-retry-wrong').disabled=!(finished&&wrongN>0);
+  var pct=tot?Math.round(right/tot*100):0;
+  if(finished&&!Q.resultSaved){Q.resultSaved=true;if(Q.best===null||pct>Q.best)Q.best=pct;qSave()}
+  $('qz-best').textContent=Q.best===null?'':'Kết quả tốt nhất: '+Q.best+'%';
+  $('qz-result').innerHTML=finished?'<div class="result-box"><p class="kpi-label">Kết quả</p><p class="result-big">'+(right/tot*10).toFixed(1).replace('.',',')+' / 10 điểm</p><p style="margin:0"><b>'+right+' / '+tot+'</b> câu đúng · Chính xác <b>'+pct+'%</b>'+(wrongN?' · Còn <b>'+wrongN+'</b> câu sai, bấm “Làm lại các câu sai” để luyện lại.':' · Xuất sắc, không sai câu nào!')+'</p></div>':'';
+}
+function initQuiz(){
+  $('qz-list').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b||b.disabled)return;
+    var i=+b.dataset.q;if(Q.ans[i]!==undefined)return;
+    Q.ans[i]=+b.dataset.o;Q.resultSaved=false;qSave();
+    var c=$('qz-'+i);c.className=cardClass(i);c.innerHTML=cardHTML(i,Q.order.indexOf(i));updateQuizStat();
+  });
+  $('qz-shq').addEventListener('change',function(e){Q.shq=e.target.checked;qSave()});
+  $('qz-sha').addEventListener('change',function(e){Q.sha=e.target.checked;qSave()});
+  $('qz-submit').addEventListener('click',function(){Q.submitted=true;Q.resultSaved=false;qSave();renderQuiz()});
+  $('qz-restart').addEventListener('click',function(){Q.resultSaved=false;newRun(range(QUIZ_DATA.length));window.scrollTo(0,0)});
+  $('qz-retry-wrong').addEventListener('click',function(){var w=Q.order.filter(isWrong);if(w.length){Q.resultSaved=false;newRun(w);window.scrollTo(0,0)}});
+  renderQuiz();
+}
+
+/* ================= ĐIỀN KHUYẾT ================= */
+var TONE={'oà':'òa','oá':'óa','oả':'ỏa','oã':'õa','oạ':'ọa','uỳ':'ùy','uý':'úy','uỷ':'ủy','uỹ':'ũy','uỵ':'ụy'};
+function canon(s){
+  s=String(s).normalize('NFC').toLowerCase();
+  s=s.replace(/oà|oá|oả|oã|oạ|uỳ|uý|uỷ|uỹ|uỵ/g,function(m){return TONE[m]});
+  s=s.replace(/²/g,'2').replace(/\btrên\b/g,'>').replace(/&gt;/g,'>');
+  s=s.replace(/tỷ/g,'tỉ').replace(/(\d)[ .,](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/g,'$1.$2');
+  s=s.replace(/[–—−→\-]/g,' ').replace(/[.,;:()′'’"]/g,' ');
+  s=s.replace(/>\s*/g,'>').replace(/(\d)\s+(km|m)\b/g,'$1$2').replace(/km\s+2/g,'km2');
+  return s.replace(/\s+/g,' ').trim();
+}
+var EXTRA={'tp hcm':['TP Hồ Chí Minh','Hồ Chí Minh','TP. HCM']};
+function variants(a){
+  var v=[a],m=a.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if(m){v.push(m[1]);v.push(m[2])}
+  (EXTRA[canon(a)]||[]).forEach(function(x){v.push(x)});
+  return v.map(canon);
+}
+var fillBlanks=[];
+function buildFill(){
+  var box=$('fill-list'),sel=$('fill-filter');
+  sel.innerHTML='<option value="all">Toàn bộ (Câu 1–15)</option><option value="p1">Phần I (Câu 1–11)</option><option value="p2">Phần II: Tự luận (Câu 12–15)</option>';
+  for(var id=1;id<=15;id++){
+    sel.innerHTML+='<option value="'+id+'">Câu '+id+'</option>';
+    var src=$('ans-'+id),card=document.createElement('article');
+    card.className='q-card fill-card';card.dataset.id=id;
+    card.innerHTML='<div class="q-header"><div class="q-meta-left"><span class="index-num">'+String(id).padStart(2,'0')+'</span></div></div><h3 class="q-prompt">'+document.querySelector('#card-'+id+' .q-prompt').innerHTML+'</h3>';
+    var cl=src.cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('hidden');cl.querySelectorAll('.step-ph').forEach(function(e){e.remove()});cl.querySelectorAll('[hidden]').forEach(function(e){e.removeAttribute('hidden')});
+    cl.querySelectorAll('mark.kw').forEach(function(m){
+      var ans=m.textContent,w=document.createElement('span');
+      w.className='blank';w.dataset.ans=ans;
+      w.innerHTML='<input class="blank-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Điền từ khóa"><span class="blank-ans" hidden></span>';
+      w.firstChild.style.width=Math.max(8,Math.min(ans.length+2,34))+'ch';
+      m.replaceWith(w);
+    });
+    card.appendChild(cl);box.appendChild(card);
+  }
+  fillBlanks=[].slice.call(box.querySelectorAll('.blank'));
+  $('n-fill').textContent=fillBlanks.length;
+  fillBlanks.forEach(function(w){w.firstChild.addEventListener('input',function(){clearBlank(w);saveFill()})});
+  var saved=lsGet(KEYS.fill,null);
+  if(saved){fillBlanks.forEach(function(w,i){if(typeof saved.v[i]==='string')w.firstChild.value=saved.v[i]});sel.value=saved.f||'all';$('fill-hint').checked=!!saved.h}
+  applyFillScope();
+}
+function saveFill(){lsSet(KEYS.fill,{v:fillBlanks.map(function(w){return w.firstChild.value}),f:$('fill-filter').value,h:$('fill-hint').checked})}
+function clearBlank(w){var i=w.firstChild;i.classList.remove('ok','bad');w.lastChild.hidden=true;$('fill-stat').className='stat';$('fill-stat').textContent='Chưa kiểm tra · '+scope().length+' ô trong phạm vi này'}
+function inScope(id,f){id=+id;return f==='all'||(f==='p1'&&id<=11)||(f==='p2'&&id>=12)||String(id)===f}
+function scope(){var f=$('fill-filter').value;return fillBlanks.filter(function(w){return inScope(w.closest('.fill-card').dataset.id,f)})}
+function applyFillScope(){
+  var f=$('fill-filter').value,hint=$('fill-hint').checked;
+  document.querySelectorAll('.fill-card').forEach(function(c){c.classList.toggle('is-hidden',!inScope(c.dataset.id,f))});
+  fillBlanks.forEach(function(w){var a=w.dataset.ans;w.firstChild.placeholder=hint?a.charAt(0)+'… ('+a.length+')':''});
+  $('fill-stat').className='stat';$('fill-stat').textContent='Chưa kiểm tra · '+scope().length+' ô trong phạm vi này';
+}
+function checkFill(){
+  var sc=scope(),ok=0;
+  sc.forEach(function(w){
+    var i=w.firstChild,good=variants(w.dataset.ans).indexOf(canon(i.value))!==-1&&canon(i.value)!=='';
+    i.classList.toggle('ok',good);i.classList.toggle('bad',!good);
+    var a=w.lastChild;a.hidden=good;if(!good)a.textContent=w.dataset.ans;
+    if(good)ok++;
+  });
+  var st=$('fill-stat');st.className='stat '+(ok===sc.length?'good':'badc');
+  st.textContent='Đã điền đúng '+ok+' / '+sc.length+' từ khóa';
+}
+function initFill(){
+  buildFill();
+  $('fill-filter').addEventListener('change',function(){applyFillScope();saveFill()});
+  $('fill-hint').addEventListener('change',function(){applyFillScope();saveFill()});
+  $('fill-check').addEventListener('click',checkFill);
+  $('fill-redo').addEventListener('click',function(){scope().forEach(function(w){w.firstChild.value='';clearBlank(w)});saveFill()});
+}
+
+/* ================= FLASHCARD (Leitner đơn giản) ================= */
+var F=lsGet(KEYS.fc,null);
+if(F&&F.cards&&F.cards.length<FC_DATA.length){for(var _i=F.cards.length;_i<FC_DATA.length;_i++){F.cards.push({level:0,wrong:0,mastered:false});if(!F.onlyWrong)F.queue.push(_i)}lsSet(KEYS.fc,F)}
+if(!F||!F.cards||F.cards.length!==FC_DATA.length)F=null;
+function fcFresh(){F={cards:FC_DATA.map(function(){return{level:0,wrong:0,mastered:false}}),queue:[],onlyWrong:false};fcBuildQueue()}
+function fcBuildQueue(){
+  var ids=range(FC_DATA.length).filter(function(i){var c=F.cards[i];return F.onlyWrong?c.wrong>0:!c.mastered});
+  F.queue=ids;fcSave();
+}
+function fcSave(){lsSet(KEYS.fc,F)}
+var flipped=false;
+function fcRender(){
+  var m=0,l=0,r=0;
+  F.cards.forEach(function(c){if(c.mastered)m++;else if(c.wrong>0&&c.level===0)r++;else l++});
+  var n=FC_DATA.length;
+  $('fcb-m').style.width=m/n*100+'%';$('fcb-l').style.width=l/n*100+'%';$('fcb-r').style.width=r/n*100+'%';
+  $('fc-stat').textContent='Cần ôn lại: '+r+' thẻ | Đang học: '+l+' thẻ | Đã thuộc: '+m+' thẻ';
+  var ow=$('fc-onlywrong');ow.setAttribute('aria-pressed',F.onlyWrong?'true':'false');
+  var main=$('fc-main');
+  if(!F.queue.length){
+    main.innerHTML='<div class="figure-card fc-done"><h3 class="section-title">'+(F.onlyWrong?'Không có thẻ hay sai nào cần ôn':'🎉 Bạn đã thuộc toàn bộ '+FC_DATA.length+' thẻ!')+'</h3><p class="kpi-sub">'+(F.onlyWrong?'Hãy học bình thường để hệ thống ghi nhận thẻ nào bạn hay sai.':'Bấm “Học lại từ đầu” để ôn lại hoặc “Chỉ ôn các thẻ hay sai” để rà soát.')+'</p></div>';
+    return;
+  }
+  var i=F.queue[0],d=FC_DATA[i],c=F.cards[i];
+  main.innerHTML='<div class="fc-scene"><div class="fc-card'+(flipped?' flipped':'')+'" id="fc-card" tabindex="0" role="button" aria-label="Lật thẻ"><div class="fc-face fc-front"><span class="fc-tip">'+d[0]+' · Thẻ '+(i+1)+'/'+FC_DATA.length+' · còn '+F.queue.length+' thẻ trong hàng đợi'+(c.wrong?' · sai '+c.wrong+' lần':'')+'</span><p class="fc-q">'+d[1]+'</p><span class="fc-tip">Bấm vào thẻ hoặc nhấn Space để lật</span></div><div class="fc-face fc-back"><span class="fc-tip">Đáp án chuẩn</span><div>'+d[2]+'</div></div></div></div><div class="fc-actions" style="margin-top:var(--space-md)"><button class="btn btn-red" id="fc-wrong">✗ Chưa thuộc / Sai</button><button class="btn btn-green" id="fc-right">✓ Đã thuộc / Đúng</button></div>';
+  $('fc-card').addEventListener('click',fcFlip);
+  $('fc-wrong').addEventListener('click',function(){fcRate(false)});
+  $('fc-right').addEventListener('click',function(){fcRate(true)});
+}
+function fcFlip(){flipped=!flipped;var c=$('fc-card');if(c)c.classList.toggle('flipped',flipped)}
+function fcRate(good){
+  if(!F.queue.length)return;
+  var i=F.queue.shift(),c=F.cards[i],rest=F.queue.length,gap;
+  if(!good){c.wrong++;c.level=0;c.mastered=false;gap=2+Math.floor(Math.random()*2)}
+  else{c.level++;if(c.level>=2){c.mastered=true;gap=-1}else gap=6+Math.floor(Math.random()*3)}
+  if(gap>=0)F.queue.splice(Math.min(gap,rest),0,i);
+  flipped=false;fcSave();fcRender();
+}
+function initFlash(){
+  if(!F)fcFresh();
+  $('fc-onlywrong').addEventListener('click',function(){F.onlyWrong=!F.onlyWrong;flipped=false;fcBuildQueue();fcRender()});
+  $('fc-restart').addEventListener('click',function(){var ow=false;fcFresh();flipped=false;fcRender()});
+  document.addEventListener('keydown',function(e){
+    if(document.getElementById('subject-geo').hidden||curTab!=='flash'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.code==='Space'){e.preventDefault();fcFlip()}
+    else if(e.code==='ArrowLeft'){e.preventDefault();fcRate(false)}
+    else if(e.code==='ArrowRight'){e.preventDefault();fcRate(true)}
+  });
+  fcRender();
+}
+
+/* ================= ĐẶT LẠI TOÀN BỘ ================= */
+var rt=null;
+function initReset(){
+  var b=$('reset-all-btn'),lab=$('reset-all-label');
+  b.addEventListener('click',function(){
+    if(b.dataset.armed!=='true'){b.dataset.armed='true';b.classList.add('btn-danger-armed');lab.textContent='Bấm lần nữa để xác nhận xóa tiến độ';rt=setTimeout(function(){b.dataset.armed='false';b.classList.remove('btn-danger-armed');lab.textContent='Đặt lại tiến độ'},4000);return}
+    clearTimeout(rt);
+    try{[KEYS.quiz,KEYS.fc,KEYS.fill,KEYS.legacy].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    location.reload();
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  $('n-quiz').textContent=QUIZ_DATA.length;$('n-fc').textContent=FC_DATA.length;
+  TABS.forEach(function(t){$('tabbtn-'+t).addEventListener('click',function(){showTab(t);window.scrollTo(0,0)})});
+  initQuiz();initFill();initFlash();initReset();
+  var t=lsGet(KEYS.tab,'outline');showTab(TABS.indexOf(t)>-1?t:'outline');
+});
+})();
+</script>
+<script>
+/* ===== LỊCH SỬ 8: dữ liệu độc lập =====
+   [số câu, nhóm ('main'|'bonus'), bài, câu hỏi, đáp án chuẩn, [từ khóa], [3 phương án nhiễu]] */
+var HISTORY_DATA = [
+[1,'main',4,'Sự kiện nào dưới đây đã mở đầu quá trình xâm nhập, xâm lược các nước Đông Nam Á của thực dân phương Tây?','Bồ Đào Nha chiếm Ma-lắc-ca',['Bồ Đào Nha','Ma-lắc-ca'],['Hà Lan chiếm Gia-các-ta','Anh chiếm Xin-ga-po','Pháp tấn công Đà Nẵng']],
+[2,'main',5,'Sự kiện lịch sử nào diễn ra vào năm 1592?','Năm 1592, Nam triều chiếm được Thăng Long (Đông Kinh), nhà Mạc phải chạy lên Cao Bằng, xung đột Nam – Bắc triều chấm dứt',['Nam triều chiếm được Thăng Long','nhà Mạc phải chạy lên Cao Bằng','xung đột Nam – Bắc triều chấm dứt'],['Năm 1592, họ Trịnh đem quân vào Thuận Hoá, mở đầu xung đột Trịnh – Nguyễn','Năm 1592, Mạc Đăng Dung lập ra nhà Mạc, xung đột Nam – Bắc triều bùng nổ','Năm 1592, hai bên ngừng chiến lấy sông Gianh làm giới tuyến, đất nước bị chia cắt']],
+[3,'main',5,'Hệ quả tích cực của cuộc xung đột Trịnh – Nguyễn là gì?','Mở rộng lãnh thổ đất nước về phía Nam',['Mở rộng lãnh thổ','phía Nam'],['Thống nhất đất nước về mặt lãnh thổ','Làm cho kinh tế Đàng Ngoài phát triển thịnh vượng','Chấm dứt hoàn toàn tình trạng chia cắt đất nước']],
+[4,'main',7,'Kết quả chung của phong trào nông dân ở Đàng Ngoài giữa thế kỉ XVIII là gì?','Đều thất bại',['Đều thất bại'],['Đều giành thắng lợi, lật đổ chính quyền Lê – Trịnh','Một nửa thắng lợi, một nửa thất bại','Giành thắng lợi, buộc chúa Trịnh phải cải cách']],
+[5,'main',5,'Câu thơ sau đây đề cập đến địa danh nào: “Sông nào chia cắt sơn hà / Dưới thời Trịnh - Nguyễn, thật là xót xa?”','Sông Gianh',['Sông Gianh'],['Sông Bến Hải','Sông Hồng','Sông Hương']],
+[6,'main',4,'Các nước thực dân phương Tây đẩy mạnh xâm lược Đông Nam Á từ nửa sau thế kỉ XVI chủ yếu vì khu vực này có đặc điểm nào?','Vị trí địa lí quan trọng, giàu tài nguyên khoáng sản, nhân công dồi dào, thị trường rộng lớn, chế độ phong kiến suy yếu',['vị trí địa lí quan trọng','giàu tài nguyên khoáng sản','nhân công dồi dào','thị trường rộng lớn','chế độ phong kiến suy yếu'],['Nền công nghiệp phát triển nhất thế giới, chế độ phong kiến hưng thịnh, dân cư thưa thớt','Nghèo tài nguyên, dân số đông và nằm xa các tuyến hàng hải quốc tế','Chính quyền trung ương mạnh, quân đội hiện đại, sẵn sàng chống xâm lược']],
+[7,'main',4,'Những cuộc khởi nghĩa nào bùng nổ chống thực dân Hà Lan ở In-đô-nê-xi-a?','Khởi nghĩa Tơ-ru-nô Giê-giỏ (1675), khởi nghĩa Su-ra-pa-tít (1683 – 1719) và khởi nghĩa Đi-pô-nê-gô-rô (1825 – 1830)',['Tơ-ru-nô Giê-giỏ (1675)','Su-ra-pa-tít (1683 – 1719)','Đi-pô-nê-gô-rô (1825 – 1830)'],['Khởi nghĩa Tơ-ru-nô Giê-giỏ (1757), khởi nghĩa Su-ra-pa-tít (1683 – 1719) và khởi nghĩa Đi-pô-nê-gô-rô (1825 – 1830)','Khởi nghĩa Ban-đu-la (1824 – 1826), khởi nghĩa Su-ra-pa-tít (1683 – 1719) và khởi nghĩa Đi-pô-nê-gô-rô (1825 – 1830)','Khởi nghĩa Tơ-ru-nô Giê-giỏ (1675), khởi nghĩa Su-ra-pa-tít (1783 – 1819) và khởi nghĩa Đi-pô-nê-gô-rô (1925 – 1930)']],
+[8,'main',4,'Tại Miến Điện, cuộc kháng chiến chống thực dân Anh xâm lược lần thứ nhất (1824 – 1826) do nhân vật nào lãnh đạo?','Tướng Ban-đu-la',['Tướng Ban-đu-la'],['Thủ lĩnh La-pu-la-pu','Hoàng tử Đi-pô-nê-gô-rô','Thủ lĩnh Su-ra-pa-tít']],
+[9,'main',4,'Điểm chung của các cuộc đấu tranh chống thực dân phương Tây ở Đông Nam Á trong giai đoạn này là gì?','Phân tán, thiếu sự liên kết, đều thất bại',['Phân tán','thiếu sự liên kết','đều thất bại'],['Có tổ chức chặt chẽ, liên kết với nhau, giành thắng lợi hoàn toàn','Tập trung dưới một lãnh đạo chung, chỉ thất bại ở giai đoạn cuối','Mang tính tự phát nhưng đều giành thắng lợi nhờ vũ khí hiện đại']],
+[10,'main',7,'Di tích thành Bản Phủ gắn liền với sự kiện lịch sử nào?','Cuộc khởi nghĩa của Hoàng Công Chất (1739 – 1769)',['Hoàng Công Chất (1739 – 1769)'],['Cuộc khởi nghĩa của Nguyễn Hữu Cầu (1741 – 1751)','Cuộc khởi nghĩa của Nguyễn Danh Phương (1740 – 1751)','Cuộc khởi nghĩa của anh em Tây Sơn']],
+[11,'main',6,'Nguyễn Hoàng trấn thủ ở đâu đã đặt nền tảng cho cơ nghiệp của chín vị chúa Nguyễn ở phương nam và cho cả vương triều Nguyễn sau này?','Thuận Hoá',['Thuận Hoá'],['Gia Định','Hà Tiên','Cao Bằng']],
+[12,'main',6,'Nhiệm vụ của đội Hoàng Sa và đội Bắc Hải là gì?','Khai thác nguồn lợi biển, thu thập hàng hoá từ tàu đắm, thực thi và xác lập chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa',['khai thác nguồn lợi biển','thu thập hàng hoá từ tàu đắm','xác lập chủ quyền','Hoàng Sa','Trường Sa'],['Xây dựng thành luỹ phòng thủ biên giới phía Bắc, bảo vệ kinh thành khỏi quân Trịnh','Buôn bán với thương nhân phương Tây và thu thuế cảng ở Hội An','Khai hoang lập làng ở đồng bằng sông Cửu Long, đưa dân vào định cư']],
+[13,'main',5,'Nguyên nhân nào trực tiếp dẫn tới xung đột Trịnh – Nguyễn năm 1627?','Họ Nguyễn không chịu nộp thuế, họ Trịnh đem quân vào Thuận Hoá (1627 – 1672)',['Họ Nguyễn không chịu nộp thuế','họ Trịnh đem quân vào Thuận Hoá','1627 – 1672'],['Họ Trịnh không chịu nộp thuế, họ Nguyễn đem quân ra Thăng Long (1627 – 1672)','Họ Nguyễn lật đổ nhà Lê, họ Trịnh đem quân vào Thuận Hoá (1527 – 1592)','Họ Mạc chiếm Thuận Hoá, họ Nguyễn đem quân ra Cao Bằng (1627 – 1672)']],
+[14,'main',4,'Thực dân phương Tây mở rộng hệ thống đường giao thông tại các nước Đông Nam Á nhằm mục đích gì?','Phục vụ cho công cuộc khai thác kinh tế hoặc đàn áp phong trào đấu tranh của nhân dân',['khai thác kinh tế','đàn áp phong trào đấu tranh'],['Phục vụ nhu cầu đi lại của nhân dân bản xứ và phát triển du lịch','Giúp các nước Đông Nam Á liên kết với nhau để chống thực dân','Phục vụ việc truyền bá giáo dục và văn hoá phương Tây cho người dân']],
+[15,'main',6,'Đến cuối thế kỉ XVI, cả vùng Thuận – Quảng đã có bao nhiêu xã thôn?','Khoảng 1 226 xã, thôn',['1 226 xã, thôn'],['Khoảng 2 126 xã, thôn','Khoảng 622 xã, thôn','Khoảng 1 622 xã, thôn']],
+[16,'main',6,'Năm 1698, chúa Nguyễn Phúc Chu đã cử ai vào kinh lí vùng đất phía Nam?','Nguyễn Hữu Cảnh',['Nguyễn Hữu Cảnh'],['Nguyễn Hữu Cầu','Nguyễn Hoàng','Trịnh Kiểm']],
+[17,'main',7,'Kể tên các cuộc khởi nghĩa tiêu biểu của nông dân Đàng Ngoài thế kỉ XVIII.','Nguyễn Hữu Cầu (1741 – 1751), Hoàng Công Chất (1739 – 1769), Nguyễn Danh Phương (1740 – 1751)',['Nguyễn Hữu Cầu (1741 – 1751)','Hoàng Công Chất (1739 – 1769)','Nguyễn Danh Phương (1740 – 1751)'],['Nguyễn Hữu Cầu (1641 – 1651), Hoàng Công Chất (1639 – 1669), Nguyễn Danh Phương (1640 – 1651)','Nguyễn Nhạc (1771 – 1789), Hoàng Công Chất (1739 – 1769), Nguyễn Danh Phương (1740 – 1751)','Nguyễn Hữu Cầu (1741 – 1751), Hoàng Công Chất (1739 – 1769), Nguyễn Huệ (1771 – 1789)']],
+[18,'main',3,'Ở Mỹ, quá trình công nghiệp hóa diễn ra khi nào? Bắt đầu từ lĩnh vực nào?','Khá sớm (cuối thế kỉ XVIII), bắt đầu từ công nghiệp nhẹ',['khá sớm (cuối thế kỉ XVIII)','công nghiệp nhẹ'],['Khá muộn (đầu thế kỉ XX), bắt đầu từ công nghiệp nặng','Khá sớm (cuối thế kỉ XVIII), bắt đầu từ công nghiệp quốc phòng','Khá muộn (giữa thế kỉ XIX), bắt đầu từ công nghiệp khai khoáng']],
+[19,'main',4,'Các nước thực dân phương Tây đã thực hiện chính sách gì để dễ bề cai trị Đông Nam Á về văn hóa?','Chính sách nô dịch nhằm đồng hoá và ngu dân',['nô dịch','đồng hoá','ngu dân'],['Chính sách khuyến khích giữ gìn văn hoá bản địa và mở rộng giáo dục cho mọi người','Chính sách bình đẳng giữa người bản xứ và người phương Tây về văn hoá','Chính sách khoan dung tôn giáo nhằm giúp dân bản xứ phát triển']],
+[20,'main',8,'Anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ lấy khẩu hiệu gì để dựng cờ khởi nghĩa?','“Lấy của người giàu chia cho người nghèo”',['Lấy của người giàu chia cho người nghèo'],['“Đánh đổ chúa Nguyễn, thống nhất đất nước”','“Cày ruộng cho người cày, giảm tô giảm thuế”','“Đoàn kết đánh giặc, giữ yên bờ cõi”']],
+[21,'bonus',3,'Quá trình công nghiệp hóa tại Mỹ bắt đầu diễn ra vào thời điểm nào?','Cuối thế kỉ XVIII',['Cuối thế kỉ XVIII'],['Đầu thế kỉ XVII','Giữa thế kỉ XIX','Đầu thế kỉ XX']],
+[22,'bonus',7,'Kết cục chung của các cuộc khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII là gì?','Đều bị chính quyền phong kiến dập tắt sau nhiều năm chiến đấu',['bị chính quyền phong kiến dập tắt'],['Đều lật đổ được chính quyền Lê – Trịnh sau nhiều năm chiến đấu','Đều buộc chính quyền phong kiến phải nhượng bộ và cải cách','Đều phát triển thành phong trào thống nhất cả nước']],
+[23,'bonus',6,'Vì sao trong quá trình khai phá ở phía Nam, các chúa Nguyễn chú trọng việc đào kênh rạch và lập thương cảng?','Nhằm thúc đẩy giao thông vận tải đường thủy thuận tiện, tự do buôn bán và giao thương kinh tế',['giao thông vận tải đường thủy','tự do buôn bán','giao thương kinh tế'],['Nhằm ngăn chặn quân Trịnh tiến vào, bảo vệ biên giới phía Bắc','Nhằm hạn chế buôn bán với nước ngoài, giữ chính sách đóng cửa','Nhằm chia cắt lãnh thổ để dễ bề cai quản các vùng đất mới']],
+[24,'bonus',6,'Sự kiện năm 1698 chúa Nguyễn cử Nguyễn Hữu Cảnh vào phía Nam, lập ra phủ Gia Định có ý nghĩa gì với lịch sử lãnh thổ nước ta?','Đánh dấu mốc chính thức xác lập bộ máy hành chính và chủ quyền của nhà nước Việt Nam tại Nam Bộ',['xác lập bộ máy hành chính','chủ quyền','Nam Bộ'],['Đánh dấu chấm dứt hoàn toàn xung đột Trịnh – Nguyễn và thống nhất đất nước','Đánh dấu việc chúa Nguyễn nhường vùng đất Nam Bộ cho các nước phương Tây','Đánh dấu lần đầu tiên người Việt đặt chân khai phá vùng đất Nam Bộ']],
+[25,'bonus',4,'Đọc tư liệu: “Chính quyền thực dân thường chia một nước hoặc vùng thuộc địa thành các vùng, miền với các hình thức cai trị khác nhau và do đó, dân cư mỗi vùng trong một nước lại chịu những hình thức cai trị khác nhau”. Đoạn tư liệu phản ánh chính sách gì?','Chính sách “chia để trị”',['chia để trị'],['Chính sách “ngu dân”','Chính sách “đồng hoá”','Chính sách “khai thác thuộc địa”']],
+[26,'bonus',5,'Xung đột Trịnh – Nguyễn diễn ra trong khoảng thời gian nào?','1627 – 1672',['1627 – 1672'],['1527 – 1592','1558 – 1627','1672 – 1771']],
+[27,'bonus',7,'Giữa thế kỉ XVIII, chính quyền phong kiến nào ở Đàng Ngoài lâm vào tình trạng khủng hoảng sâu sắc?','Chính quyền Lê – Trịnh',['Chính quyền Lê – Trịnh'],['Chính quyền chúa Nguyễn','Chính quyền nhà Mạc','Chính quyền Tây Sơn']],
+[28,'bonus',6,'Nội dung nào KHÔNG phải biểu hiện của quá trình thực thi chủ quyền của nhà nước phong kiến Đại Việt đối với Trường Sa – Hoàng Sa thời các chúa Nguyễn?','Nhờ các nước phương Tây cử hạm đội sang quản lí hộ 2 quần đảo',['Nhờ các nước phương Tây cử hạm đội sang quản lí hộ'],['Lập các đội Hoàng Sa, Bắc Hải để thực thi chủ quyền trên hai quần đảo','Dựng miếu, cắm mốc để khẳng định chủ quyền trên quần đảo','Vẽ bản đồ, ghi chép trong các tài liệu của nhà nước']],
+[29,'bonus',6,'Từ bài học lịch sử về chính sách khai hoang, thu dụng nhân tài,… của chúa Nguyễn, bài học rút ra là gì?','Cần dựa vào khối đại đoàn kết toàn dân tộc, biết trọng dụng nhân tài và thực hiện các chính sách phát triển kinh tế linh hoạt, phù hợp với thực tiễn',['đại đoàn kết toàn dân tộc','trọng dụng nhân tài','chính sách phát triển kinh tế linh hoạt'],['Cần tập trung quyền lực vào một dòng họ và hạn chế sự tham gia của dân chúng','Cần đóng cửa với bên ngoài, chỉ phát triển nông nghiệp tự cung tự cấp','Cần dựa vào vũ lực để buộc các tộc người khác phải phục tùng']],
+[30,'bonus',4,'Nội dung nào KHÔNG phải là hậu quả từ cách cai trị của thực dân phương Tây với lĩnh vực văn hoá – xã hội ở Đông Nam Á?','Giúp toàn bộ nhân dân bản xứ tiếp thu nền giáo dục hiện đại và tự do bình đẳng',['tiếp thu nền giáo dục hiện đại và tự do bình đẳng'],['Chia rẽ các dân tộc, tôn giáo, gây mâu thuẫn trong xã hội bản xứ','Bóc lột kinh tế nặng nề, đời sống nhân dân khó khăn, cơ cực','Thực hiện chính sách ngu dân và nô dịch văn hoá']]
+].map(function(r){return {id:r[0],g:r[1],b:r[2],q:r[3],a:r[4],k:r[5],w:r[6],neg:r[0]===28||r[0]===30}});
+
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var KEY={ui:'ls8-his-ui',quiz:'ls8-his-quiz',fc:'ls8-his-fc',fill:'ls8-his-fill',subj:'ls8-subject'};
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var BY={};HISTORY_DATA.forEach(function(d){BY[d.id]=d});
+var GL={main:'Nhóm A · Đề cương chính',bonus:'Nhóm B · Câu hỏi bonus'};
+/* ---- tô từ khóa ---- */
+function render(d,fn){
+  var a=d.a.normalize('NFC'),low=a.toLowerCase(),sp=[];
+  d.k.forEach(function(k){k=k.normalize('NFC');var i=low.indexOf(k.toLowerCase());if(i>=0)sp.push([i,i+k.length])});
+  sp.sort(function(x,y){return x[0]-y[0]});
+  var out='',p=0;
+  sp.forEach(function(s){if(s[0]<p)return;out+=esc(a.slice(p,s[0]))+fn(a.slice(s[0],s[1]));p=s[1]});
+  return out+esc(a.slice(p));
+}
+function hlHTML(d){return render(d,function(t){return '<mark class="kw">'+esc(t)+'</mark>'})}
+/* ---- trạng thái ---- */
+var ui=lsGet(KEY.ui,null)||{tab:'outline',g:'all',b:'all',hl:true,rev:{},st:{}};
+ui.fs=ui.fs||'all';
+function uiSave(){lsSet(KEY.ui,ui)}
+/* Trạng thái từng câu, tổng hợp từ Đề cương, Trắc nghiệm và Flashcard */
+var pool={},ready=false,lastPool='';
+function stOf(id){var c=F&&F.cards&&F.cards[id],hh=Q.hist[id],s=ui.st[id]||0;
+  return {right:!!hh&&hh.last==='r',wrong:!!hh&&hh.last==='w',nw:!hh,mem:s===2||!!(c&&c.mastered),rev:s===1||!!(hh&&hh.last==='w')||!!(c&&c.wrong>0&&!c.mastered)}}
+function baseOk(d){return (ui.g==='all'||d.g===ui.g)&&(ui.b==='all'||String(d.b)===ui.b)}
+function match(d){if(!baseOk(d))return false;if(ui.fs==='all')return true;var s=stOf(d.id);return ui.fs==='right'?s.right:ui.fs==='wrong'?s.wrong:ui.fs==='mem'?s.mem:ui.fs==='rev'?s.rev:s.nw}
+function refreshPool(){pool={};HISTORY_DATA.forEach(function(d){if(match(d))pool[d.id]=1});return Object.keys(pool).join(',')}
+function inF(d){return !!pool[d.id]}
+function filtered(){return HISTORY_DATA.filter(inF)}
+var FSL={all:'Mọi trạng thái',right:'Câu đã làm đúng',wrong:'Câu đã làm sai',mem:'Câu đã nhớ',rev:'Câu cần ôn lại',nw:'Chưa làm trắc nghiệm'};
+var FSH={all:'',right:'Câu bạn trả lời đúng ở lần làm Trắc nghiệm gần nhất.',wrong:'Câu bạn trả lời sai ở lần làm Trắc nghiệm gần nhất.',mem:'Câu đánh dấu “Đã thuộc” ở tab Đề cương hoặc đã thành thạo ở Flashcard.',rev:'Câu đánh dấu “Cần ôn lại”, làm sai ở Trắc nghiệm gần nhất hoặc hay sai ở Flashcard (một câu có thể thuộc nhiều nhóm).',nw:'Câu chưa được làm trong tab Trắc nghiệm.'};
+function fsLabels(){
+  var cnt={all:0,right:0,wrong:0,mem:0,rev:0,nw:0};
+  HISTORY_DATA.forEach(function(d){if(!baseOk(d))return;var s=stOf(d.id);cnt.all++;if(s.right)cnt.right++;if(s.wrong)cnt.wrong++;if(s.mem)cnt.mem++;if(s.rev)cnt.rev++;if(s.nw)cnt.nw++});
+  Object.keys(FSL).forEach(function(k){$('h-fs').querySelector('option[value="'+k+'"]').textContent=FSL[k]+' ('+cnt[k]+')'});
+  $('h-fshelp').textContent=FSH[ui.fs]||'';
+}
+var TABS=['outline','quiz','fill','flash'],curTab='outline';
+function showTab(t){curTab=t;TABS.forEach(function(x){$('hp-'+x).hidden=x!==t;$('htab-'+x).setAttribute('aria-selected',x===t?'true':'false')});ui.tab=t;uiSave();
+  if(ready){var ps=refreshPool();if(ps!==lastPool){lastPool=ps;applyOutline();fScope();fcQueue();fcRender();if(!Object.keys(Q.ans).length)fullRun()}}}
+
+/* ================= 1. ĐỀ CƯƠNG ================= */
+var STN=['Chưa đánh dấu','Cần ôn lại','Đã thuộc'];
+function buildOutline(){
+  var box=$('h-deck');box.innerHTML='';
+  HISTORY_DATA.forEach(function(d){
+    var c=document.createElement('article');c.className='q-card';c.id='hc-'+d.id;
+    c.innerHTML='<div class="q-header"><div class="q-meta-left"><span class="index-num">'+String(d.id).padStart(2,'0')+'</span> <span class="topic-tag">Bài '+d.b+'</span> <span class="q-hint-tag">'+GL[d.g]+'</span> <span class="src-flag h-qtag"></span></div><button type="button" class="btn btn-secondary h-status" data-id="'+d.id+'"></button></div><h3 class="q-prompt">Câu '+d.id+'. '+esc(d.q)+'</h3><div class="q-controls"><button type="button" class="btn btn-secondary h-tg" data-id="'+d.id+'"></button></div><div class="answer-panel" id="ha-'+d.id+'">'+hlHTML(d)+'</div>';
+    box.appendChild(c);
+  });
+  box.addEventListener('click',function(e){
+    var s=e.target.closest('.h-status'),t=e.target.closest('.h-tg');
+    if(s){var id=s.dataset.id;ui.st[id]=((ui.st[id]||0)+1)%3;uiSave();applyOutline()}
+    if(t){var i=t.dataset.id;ui.rev[i]=ui.rev[i]===false;uiSave();applyOutline()}
+  });
+}
+function applyOutline(){
+  var q=$('h-search').value.trim().toLowerCase(),shown=0,all=true;
+  $('h-deck').classList.toggle('hide-highlights',!ui.hl);
+  HISTORY_DATA.forEach(function(d){
+    var c=$('hc-'+d.id),rev=ui.rev[d.id]!==false,st=ui.st[d.id]||0;
+    var ok=inF(d)&&(!q||(d.q+' '+d.a).toLowerCase().indexOf(q)>-1);
+    c.classList.toggle('is-hidden',!ok);c.style.display=ok?'':'none';if(ok)shown++;
+    if(ok&&!rev)all=false;
+    $('ha-'+d.id).hidden=!rev;
+    var tg=c.querySelector('.h-tg');tg.textContent=rev?'Ẩn đáp án':'Hiện đáp án';tg.setAttribute('aria-expanded',rev);
+    var sb=c.querySelector('.h-status');sb.dataset.st=st;sb.textContent=STN[st];
+    c.classList.toggle('is-mastered',st===2);
+    var hq=Q.hist[d.id];c.querySelector('.h-qtag').textContent=hq?'· Trắc nghiệm: '+(hq.last==='r'?'đúng':'sai')+(hq.w?' (sai '+hq.w+' lần)':''):'· Chưa làm trắc nghiệm';
+  });
+  $('h-toggle-all').textContent=all&&shown?'Ẩn tất cả đáp án':'Hiện tất cả đáp án';
+  $('h-hl').setAttribute('aria-pressed',ui.hl);$('h-hl').textContent='Từ khóa nổi bật: '+(ui.hl?'Bật':'Tắt');
+  var m=HISTORY_DATA.filter(function(d){return stOf(d.id).mem}).length,r=HISTORY_DATA.filter(function(d){return stOf(d.id).rev}).length;
+  $('h-kpi-m').textContent=m+' / 30';$('h-kpi-bar').style.width=Math.round(m/30*100)+'%';$('h-kpi-r').textContent=r+' câu';
+  $('h-fcount').textContent='Đang chọn '+filtered().length+' / 30 câu';fsLabels();
+}
+function initOutline(){
+  buildOutline();
+  $('h-search').addEventListener('input',applyOutline);
+  $('h-toggle-all').addEventListener('click',function(){
+    var vis=filtered(),all=vis.every(function(d){return ui.rev[d.id]!==false});
+    vis.forEach(function(d){ui.rev[d.id]=!all});uiSave();applyOutline();
+  });
+  $('h-hl').addEventListener('click',function(){ui.hl=!ui.hl;uiSave();applyOutline()});
+}
+
+/* ================= 2. TRẮC NGHIỆM ================= */
+var Q=lsGet(KEY.quiz,null)||{shq:true,sha:true,order:[],perm:{},ans:{},sub:false,best:null,sig:''};
+Q.hist=Q.hist||{};
+function sig(){return ui.g+'|'+ui.b+'|'+ui.fs}
+function qSave(){lsSet(KEY.quiz,Q)}
+function newRun(ids){
+  Q.order=Q.shq?shuffle(ids):ids.slice();Q.perm={};Q.ans={};Q.sub=false;Q.saved=false;Q.sig=sig();
+  Q.order.forEach(function(i){Q.perm[i]=Q.sha?shuffle([0,1,2,3]):[0,1,2,3]});
+  qSave();qRender();
+}
+function fullRun(){newRun(filtered().map(function(d){return d.id}))}
+function isWrong(i){var a=Q.ans[i];return a===undefined?Q.sub:a!==0}
+function qCard(i,n){
+  var d=BY[i],a=Q.ans[i],done=a!==undefined||Q.sub,right=a===0,opts=[d.a].concat(d.w);
+  var h='<div class="q-header"><div class="q-meta-left"><span class="index-num">'+String(n+1).padStart(2,'0')+'</span> <span class="topic-tag">Bài '+d.b+'</span> <span class="q-hint-tag">'+GL[d.g]+'</span></div></div><h3 class="q-prompt">'+esc(d.q)+'</h3><div class="qz-opts">';
+  Q.perm[i].forEach(function(o,pos){var c='opt';if(done){if(o===0)c+=' correct';else if(o===a)c+=' wrong'}
+    h+='<button type="button" class="'+c+'" data-q="'+i+'" data-o="'+o+'"'+(done?' disabled':'')+'><b>'+'ABCD'[pos]+'.</b><span>'+esc(opts[o])+'</span></button>'});
+  h+='</div>';
+  if(done)h+='<div class="qz-expl"><span class="verdict">'+(right?'✓ Chính xác.':(a===undefined?'✗ Chưa trả lời.':'✗ Sai.'))+'</span> Đáp án đúng: <b>'+esc(d.a)+'</b>.'+(d.neg?'<br>Đây là câu phủ định (“không phải”): ba phương án còn lại đều là nội dung đúng trong sách giáo khoa.':'')+'<br><span class="src-flag">Nguồn: '+GL[d.g]+' · Bài '+d.b+' — đối chiếu lại vở ghi và SGK Lịch sử và Địa lí 8 (Kết nối tri thức).</span></div>';
+  return h;
+}
+function qCls(i){var a=Q.ans[i];return 'qz-card'+(a===undefined?(Q.sub?' is-wrong':''):(a===0?' is-right':' is-wrong'))}
+function qRender(){
+  $('h-shq').checked=Q.shq;$('h-sha').checked=Q.sha;
+  var l=$('h-qlist');l.innerHTML='';
+  Q.order.forEach(function(i,n){var c=document.createElement('article');c.id='hq-'+i;c.className=qCls(i);c.innerHTML=qCard(i,n);l.appendChild(c)});
+  if(!Q.order.length)l.innerHTML='<p class="kpi-sub">Không có câu nào khớp bộ lọc hiện tại. Hãy đổi nhóm, bài hoặc trạng thái.</p>';
+  qStat();
+}
+function qStat(){
+  var tot=Q.order.length,an=Q.order.filter(function(i){return Q.ans[i]!==undefined}).length,ok=Q.order.filter(function(i){return Q.ans[i]===0}).length;
+  var fin=tot>0&&(Q.sub||an===tot),w=Q.order.filter(isWrong).length,pct=tot?Math.round(ok/tot*100):0;
+  $('h-qstat').textContent='Đã làm '+an+'/'+tot+' · Đúng '+ok+' · Sai '+(an-ok);
+  $('h-qwrong').disabled=!(fin&&w>0);
+  if(fin&&!Q.saved){Q.saved=true;if(Q.best===null||pct>Q.best)Q.best=pct;qSave()}
+  $('h-qbest').textContent=Q.best===null?'':'Kết quả tốt nhất: '+Q.best+'%';
+  $('h-qres').innerHTML=fin?'<div class="result-box"><p class="kpi-label">Kết quả</p><p class="result-big">'+(ok/tot*10).toFixed(1).replace('.',',')+' / 10 điểm</p><p style="margin:0"><b>'+ok+' / '+tot+'</b> câu đúng · Chính xác <b>'+pct+'%</b>'+(w?' · Còn <b>'+w+'</b> câu sai, bấm “Làm lại các câu sai” để luyện lại.':' · Xuất sắc, không sai câu nào!')+'</p></div>':'';
+}
+function initQuiz(){
+  $('h-qlist').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b||b.disabled)return;
+    var i=+b.dataset.q;if(Q.ans[i]!==undefined)return;
+    Q.ans[i]=+b.dataset.o;Q.saved=false;
+    var hh=Q.hist[i]||{w:0};hh.last=Q.ans[i]===0?'r':'w';if(Q.ans[i]!==0)hh.w=(hh.w||0)+1;Q.hist[i]=hh;qSave();
+    var c=$('hq-'+i);c.className=qCls(i);c.innerHTML=qCard(i,Q.order.indexOf(i));qStat();applyOutline();
+  });
+  $('h-shq').addEventListener('change',function(e){Q.shq=e.target.checked;qSave()});
+  $('h-sha').addEventListener('change',function(e){Q.sha=e.target.checked;qSave()});
+  $('h-qsub').addEventListener('click',function(){Q.sub=true;Q.saved=false;qSave();qRender()});
+  $('h-qrestart').addEventListener('click',function(){fullRun();window.scrollTo(0,0)});
+  $('h-qwrong').addEventListener('click',function(){var w=Q.order.filter(isWrong);if(w.length){newRun(w);window.scrollTo(0,0)}});
+  if(Q.sig!==sig()||!Q.order.length)fullRun();else qRender();
+}
+
+/* ================= 3. ĐIỀN KHUYẾT ================= */
+var ROM={xx:20,xix:19,xviii:18,xvii:17,xvi:16,xv:15,xiv:14,xiii:13,xii:12,xi:11,x:10};
+var TONE={'oà':'òa','oá':'óa','oả':'ỏa','oã':'õa','oạ':'ọa','uỳ':'ùy','uý':'úy','uỷ':'ủy','uỹ':'ũy','uỵ':'ụy'};
+function canon(s){
+  s=String(s).normalize('NFC').toLowerCase();
+  s=s.replace(/oà|oá|oả|oã|oạ|uỳ|uý|uỷ|uỹ|uỵ/g,function(m){return TONE[m]}).replace(/kỷ/g,'kỉ');
+  s=s.replace(/kỉ\s+(xx|xix|xviii|xvii|xvi|xv|xiv|xiii|xii|xi|x)(?![a-zà-ỹ])/g,function(m,r){return 'kỉ '+ROM[r]});
+  s=s.replace(/(\d)[ .,](?=\d{3}(?!\d))/g,'$1').replace(/[–—−\-]/g,' ').replace(/[.,;:()′'’“”"]/g,' ');
+  return s.replace(/\s+/g,' ').trim();
+}
+function variants(a){var v=[a],m=a.match(/^(.*?)\s*\((.*)\)\s*$/);if(m){v.push(m[1]);v.push(m[2])}return v.map(canon)}
+var blanks=[];
+function buildFill(){
+  var box=$('h-flist');box.innerHTML='';
+  HISTORY_DATA.forEach(function(d){
+    var c=document.createElement('article');c.className='q-card fill-card';c.dataset.id=d.id;
+    c.innerHTML='<div class="q-header"><div class="q-meta-left"><span class="index-num">'+String(d.id).padStart(2,'0')+'</span> <span class="topic-tag">Bài '+d.b+'</span> <span class="q-hint-tag">'+GL[d.g]+'</span></div></div><h3 class="q-prompt">Câu '+d.id+'. '+esc(d.q)+'</h3><div class="answer-panel">'+render(d,function(t){return '<span class="blank" data-ans="'+esc(t).replace(/"/g,'&quot;')+'"><input class="blank-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Điền từ khóa" style="width:'+Math.max(8,Math.min(t.length+2,34))+'ch"><span class="blank-ans" hidden></span></span>'})+'</div>';
+    box.appendChild(c);
+  });
+  blanks=[].slice.call(box.querySelectorAll('.blank'));
+  var sv=lsGet(KEY.fill,null);
+  blanks.forEach(function(w,i){if(sv&&typeof sv.v[i]==='string')w.firstChild.value=sv.v[i];w.firstChild.addEventListener('input',function(){clr(w);fSave()})});
+  $('h-hint').checked=!!(sv&&sv.h);
+  fScope();
+}
+function fSave(){lsSet(KEY.fill,{v:blanks.map(function(w){return w.firstChild.value}),h:$('h-hint').checked})}
+function fList(){return blanks.filter(function(w){return inF(BY[w.closest('.fill-card').dataset.id])})}
+function clr(w){w.firstChild.classList.remove('ok','bad');w.lastChild.hidden=true;var s=$('h-fstat');s.className='stat';s.textContent='Chưa kiểm tra · '+fList().length+' ô trong phạm vi này'}
+function fScope(){
+  var hint=$('h-hint').checked;
+  document.querySelectorAll('#h-flist .fill-card').forEach(function(c){c.classList.toggle('is-hidden',!inF(BY[c.dataset.id]))});
+  blanks.forEach(function(w){var a=w.dataset.ans;w.firstChild.placeholder=hint?a.charAt(0)+'… ('+a.length+')':''});
+  var s=$('h-fstat');s.className='stat';s.textContent='Chưa kiểm tra · '+fList().length+' ô trong phạm vi này';
+}
+function fCheck(){
+  var l=fList(),ok=0;
+  l.forEach(function(w){var i=w.firstChild,v=canon(i.value),g=v!==''&&variants(w.dataset.ans).indexOf(v)!==-1;
+    i.classList.toggle('ok',g);i.classList.toggle('bad',!g);w.lastChild.hidden=g;if(!g)w.lastChild.textContent=w.dataset.ans;if(g)ok++});
+  var s=$('h-fstat');s.className='stat '+(ok===l.length?'good':'badc');s.textContent='Đã điền đúng '+ok+' / '+l.length+' từ khóa';
+}
+function initFill(){
+  buildFill();
+  $('h-hint').addEventListener('change',function(){fScope();fSave()});
+  $('h-check').addEventListener('click',fCheck);
+  $('h-redo').addEventListener('click',function(){fList().forEach(function(w){w.firstChild.value='';clr(w)});fSave()});
+}
+
+/* ================= 4. FLASHCARD ================= */
+var F=lsGet(KEY.fc,null);
+function fcFresh(){F={cards:{},queue:[],onlyWrong:false};HISTORY_DATA.forEach(function(d){F.cards[d.id]={level:0,wrong:0,mastered:false}});fcQueue()}
+function fcQueue(){F.queue=filtered().filter(function(d){var c=F.cards[d.id];return F.onlyWrong?c.wrong>0:!c.mastered}).map(function(d){return d.id});lsSet(KEY.fc,F)}
+var flipped=false;
+function fcRender(){
+  var m=0,l=0,r=0,list=filtered();
+  list.forEach(function(d){var c=F.cards[d.id];if(c.mastered)m++;else if(c.wrong>0&&c.level===0)r++;else l++});
+  var n=list.length||1;
+  $('h-fcb-m').style.width=m/n*100+'%';$('h-fcb-l').style.width=l/n*100+'%';$('h-fcb-r').style.width=r/n*100+'%';
+  $('h-fcstat').textContent='Cần ôn lại: '+r+' thẻ | Đang học: '+l+' thẻ | Đã thuộc: '+m+' thẻ';
+  $('h-fcwrong').setAttribute('aria-pressed',F.onlyWrong?'true':'false');
+  var main=$('h-fcmain');
+  if(!F.queue.length){main.innerHTML='<div class="figure-card fc-done"><h3 class="section-title">'+(F.onlyWrong?'Không có thẻ hay sai nào cần ôn':(list.length?'🎉 Bạn đã thuộc toàn bộ '+list.length+' thẻ trong phạm vi này!':'Không có thẻ nào trong bộ lọc này'))+'</h3><p class="kpi-sub">Bấm “Học lại từ đầu” để ôn lại hoặc đổi bộ lọc nhóm/bài.</p></div>';return}
+  var d=BY[F.queue[0]],c=F.cards[d.id];
+  main.innerHTML='<div class="fc-scene"><div class="fc-card'+(flipped?' flipped':'')+'" id="h-fccard" tabindex="0" role="button" aria-label="Lật thẻ"><div class="fc-face fc-front"><span class="fc-tip">Câu '+d.id+' · Bài '+d.b+' · '+GL[d.g]+' · còn '+F.queue.length+' thẻ'+(c.wrong?' · sai '+c.wrong+' lần':'')+'</span><p class="fc-q">'+esc(d.q)+'</p><span class="fc-tip">Bấm vào thẻ hoặc nhấn Space để lật</span></div><div class="fc-face fc-back"><span class="fc-tip">Đáp án chuẩn</span><div>'+hlHTML(d)+'</div></div></div></div><div class="fc-actions" style="margin-top:var(--space-md)"><button class="btn btn-red" id="h-fcno">✗ Chưa thuộc / Sai</button><button class="btn btn-green" id="h-fcyes">✓ Đã thuộc / Đúng</button></div>';
+  $('h-fccard').addEventListener('click',fcFlip);
+  $('h-fcno').addEventListener('click',function(){fcRate(false)});
+  $('h-fcyes').addEventListener('click',function(){fcRate(true)});
+}
+function fcFlip(){flipped=!flipped;var c=$('h-fccard');if(c)c.classList.toggle('flipped',flipped)}
+function fcRate(good){
+  if(!F.queue.length)return;
+  var i=F.queue.shift(),c=F.cards[i],rest=F.queue.length,gap;
+  if(!good){c.wrong++;c.level=0;c.mastered=false;gap=2+Math.floor(Math.random()*2)}
+  else{c.level++;if(c.level>=2){c.mastered=true;gap=-1}else gap=6+Math.floor(Math.random()*3)}
+  if(gap>=0)F.queue.splice(Math.min(gap,rest),0,i);
+  flipped=false;lsSet(KEY.fc,F);fcRender();
+}
+function initFlash(){
+  if(!F||!F.cards)fcFresh();else{HISTORY_DATA.forEach(function(d){if(!F.cards[d.id])F.cards[d.id]={level:0,wrong:0,mastered:false}});fcQueue()}
+  $('h-fcwrong').addEventListener('click',function(){F.onlyWrong=!F.onlyWrong;flipped=false;fcQueue();fcRender()});
+  $('h-fcrestart').addEventListener('click',function(){var o=F.onlyWrong;fcFresh();flipped=false;fcRender()});
+  document.addEventListener('keydown',function(e){
+    if($('subject-his').hidden||curTab!=='flash'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.code==='Space'){e.preventDefault();fcFlip()}else if(e.code==='ArrowLeft'){e.preventDefault();fcRate(false)}else if(e.code==='ArrowRight'){e.preventDefault();fcRate(true)}
+  });
+  fcRender();
+}
+
+/* ================= BỘ LỌC, ĐẶT LẠI, CHUYỂN PHÂN MÔN ================= */
+function onFilter(){
+  ui.g=$('h-fg').value;ui.b=$('h-fb').value;ui.fs=$('h-fs').value;lastPool=refreshPool();uiSave();
+  applyOutline();fScope();fullRun();flipped=false;fcQueue();fcRender();
+}
+var rt=null;
+function initReset(){
+  var b=$('h-reset'),lab=$('h-reset-lab');
+  b.addEventListener('click',function(){
+    if(b.dataset.armed!=='true'){b.dataset.armed='true';lab.textContent='Bấm lần nữa để xác nhận xóa tiến độ Lịch sử';rt=setTimeout(function(){b.dataset.armed='false';lab.textContent='Đặt lại tiến độ Lịch sử'},4000);return}
+    clearTimeout(rt);
+    try{[KEY.ui,KEY.quiz,KEY.fc,KEY.fill].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    location.reload();
+  });
+}
+function showSubject(s){
+  var his=s==='his';
+  $('subject-his').hidden=!his;$('subject-geo').hidden=his;
+  $('subjbtn-his').setAttribute('aria-selected',his?'true':'false');$('subjbtn-geo').setAttribute('aria-selected',his?'false':'true');
+  document.title=his?'Ôn tập Cuối kì I — Lịch sử 8':'Ôn tập Cuối kì I — Địa lí 8';
+  lsSet(KEY.subj,s);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  $('subjbtn-his').addEventListener('click',function(){showSubject('his');window.scrollTo(0,0)});
+  $('subjbtn-geo').addEventListener('click',function(){showSubject('geo');window.scrollTo(0,0)});
+  TABS.forEach(function(t){$('htab-'+t).addEventListener('click',function(){showTab(t);window.scrollTo(0,0)})});
+  $('h-fg').value=ui.g;$('h-fb').value=ui.b;$('h-fs').value=ui.fs;lastPool=refreshPool();
+  $('h-fg').addEventListener('change',onFilter);$('h-fb').addEventListener('change',onFilter);$('h-fs').addEventListener('change',onFilter);
+  initOutline();initQuiz();initFill();initFlash();initReset();
+  applyOutline();showTab(TABS.indexOf(ui.tab)>-1?ui.tab:'outline');ready=true;
+  showSubject(lsGet(KEY.subj,'geo')==='his'?'his':'geo');
+});
+})();
+</script>
+</body>
+</html>
